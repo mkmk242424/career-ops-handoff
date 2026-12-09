@@ -1,0 +1,55 @@
+﻿# Default answers for application forms. Fill every value for the new person (keys are read by packages/apply).
+
+work_authorization:
+  canada_authorized: ""
+  canada_requires_sponsorship: ""
+  us_authorized: ""
+  us_requires_sponsorship: ""
+  other_countries_authorized: ""
+
+location:
+  current_location: ""
+  willing_to_relocate: ""
+  gta_cities: ""
+  in_office_gta: ""
+  in_office_elsewhere_canada: ""
+  in_office_us: ""
+  remote_preference: ""
+
+availability:
+  start_date: ""
+  notice_period: ""
+  timeline_or_deadlines: ""
+
+compensation:
+  currency: ""
+  expected_range: ""
+  expected_single_number: ""
+  minimum: ""
+
+history:
+  previously_applied_or_interviewed_here: ""
+  previously_employed_here: ""
+  related_to_employee: ""
+  referred_by_employee: ""
+  how_did_you_hear: ""
+
+legal:
+  accept_required_acknowledgements: ""
+  criminal_conviction: ""
+  non_compete_or_restrictive_agreement: ""
+  over_18: ""
+  security_clearance: ""
+
+demographics:
+  answer: ""
+
+skills_policy:
+  missing_skill_answer: ""
+
+free_text:
+  tone: ""
+
+custom:
+  - match: 'coding (agents?|assistants?)|ai (coding )?(tools?|assistants?)|(which|what) (ai|llm|agents?)\b.*\b(use|daily)'
+    answer: ""

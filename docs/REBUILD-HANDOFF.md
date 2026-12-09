@@ -40,7 +40,7 @@ agent's own browser, the AI via the person's **Claude subscription through the `
 
 ## Step 0: get the code onto this machine
 
-The person should have received **`career-ops-clean.zip`** (made by `scripts/export-clean.ps1` on the original machine;
+Easiest: `git clone https://github.com/mkmk242424/career-ops-handoff.git career-ops` (the full project, no personal data; start with `HANDOFF.md`). Otherwise, the person should have received **`career-ops-clean.zip`** (made by `scripts/export-clean.ps1` on the original machine;
 it contains the code and none of the original owner's data). Unzip it to a folder with **no spaces** in the path,
 e.g. `C:\career-ops` or `~/career-ops`, and run Claude Code from there. Then:
 
