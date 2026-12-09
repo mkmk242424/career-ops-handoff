@@ -1,0 +1,31 @@
+{
+  "pageSize": "letter",
+  "marginsInches": {
+    "top": 0.6,
+    "right": 0.6,
+    "bottom": 0.6,
+    "left": 0.6
+  },
+  "pagePaddingInches": 0.275,
+  "fontFamily": "Arial, Helvetica, \"Liberation Sans\", sans-serif",
+  "baseFontPt": 10,
+  "nameFontPt": 24,
+  "sectionTitlePt": 11,
+  "headingColor": "#1F4E79",
+  "accentColor": "#2E75B6",
+  "textColor": "#1A1A1A",
+  "metaColor": "#444444",
+  "headerAlign": "center",
+  "sectionOrder": [
+    "summary",
+    "skills",
+    "experience",
+    "projects",
+    "education",
+    "certifications",
+    "highlights"
+  ],
+  "bulletStyle": "disc",
+  "lineHeight": 1.25,
+  "dividerUnderSectionTitle": true
+}

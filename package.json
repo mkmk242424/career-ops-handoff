@@ -1,0 +1,69 @@
+{
+  "name": "career-ops",
+  "version": "1.0.0",
+  "description": "Finds jobs that match your profile (and takes the links you paste into links.csv), then applies: tailored resume, filled form, sent",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "stop": "docker compose stop postgres",
+    "pdf": "node generate-pdf.mjs",
+    "free-mode": "node --env-file-if-exists=.env scripts/cfg.ts --free",
+    "settings": "node --env-file-if-exists=.env scripts/cfg.ts",
+    "mail:scan": "node --env-file-if-exists=.env apps/worker/src/inbox-scan.ts",
+    "resume:template": "node scripts/resume-template.ts",
+    "resume:make": "node scripts/make-resume.ts",
+    "resume:loop": "node scripts/score-loop.mjs",
+    "bench-resume": "node --env-file-if-exists=.env scripts/bench-resume.ts",
+    "apply:finish": "node --env-file-if-exists=.env apps/worker/src/stages/submit/finish.ts",
+    "workday:credential": "node --env-file-if-exists=.env apps/worker/src/browser/credentials-cli.ts",
+    "apply:rehearse": "node --env-file-if-exists=.env packages/apply/src/rehearse.ts",
+    "apply:url": "node --env-file-if-exists=.env apps/worker/src/apply-url.ts",
+    "page:read": "node --env-file-if-exists=.env apps/worker/src/page-read.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "ci": "npm run typecheck && npm test",
+    "db:up": "docker compose up -d postgres",
+    "db:migrate": "node packages/db/src/migrate.ts",
+    "worker": "node --env-file-if-exists=.env apps/worker/src/main.ts",
+    "db:generate": "cd packages/db && drizzle-kit generate",
+    "jobs:refilter": "node --env-file-if-exists=.env apps/worker/src/refilter.ts",
+    "apply:retry":"node --env-file-if-exists=.env apps/worker/src/retry-failed.ts",
+    "browser:login": "node --env-file-if-exists=.env apps/worker/src/browser/login.ts",
+    "apply:resend": "node --env-file-if-exists=.env apps/worker/src/resend.ts",
+    "worker:once": "node --env-file-if-exists=.env apps/worker/src/main.ts --once",
+    "seed:sources": "node --env-file-if-exists=.env packages/sources/src/seed.ts",
+    "web": "npm run dev -w apps/web",
+    "web:build": "npm run build -w apps/web",
+    "connect": "node --env-file-if-exists=.env scripts/connect.mjs",
+    "dashboard:login": "node scripts/dashboard-login.mjs",
+    "dev": "npm run dev -w apps/web"
+  },
+  "keywords": [
+    "ai",
+    "job-search",
+    "claude-code",
+    "career",
+    "automation"
+  ],
+  "author": "Santiago Fernández de Valderrama <hi@santifer.io> (https://santifer.io)",
+  "homepage": "https://santifer.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/santifer/career-ops"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.58.1"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "@types/node": "^24.0.0"
+  }
+}

@@ -1,0 +1,333 @@
+{
+ "id": "d270d613-30b8-4fdc-96e0-514993ca7a82",
+ "title": "Member of Technical Staff, Backend",
+ "applicationForm": {
+  "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2",
+  "sections": [
+   {
+    "title": null,
+    "descriptionHtml": null,
+    "fieldEntries": [
+     {
+      "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2__systemfield_name",
+      "field": {
+       "id": "5417572b-cc56-49c3-b550-2d2ee585fb66",
+       "path": "_systemfield_name",
+       "humanReadablePath": "Name",
+       "title": "Name",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2__systemfield_email",
+      "field": {
+       "id": "ecdeb5aa-aa4a-4f82-95db-2f7c8a526d49",
+       "path": "_systemfield_email",
+       "humanReadablePath": "Email",
+       "title": "Email",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Email",
+       "__autoSerializationID": "EmailField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2_3a4f61e5-718f-4e88-b2e3-0f4244ffe604",
+      "field": {
+       "id": "3a4f61e5-718f-4e88-b2e3-0f4244ffe604",
+       "path": "3a4f61e5-718f-4e88-b2e3-0f4244ffe604",
+       "humanReadablePath": "",
+       "title": "Phone Number",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Phone",
+       "__autoSerializationID": "PhoneField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2_f202d233-4a41-43ca-bb9f-6474f70a681a",
+      "field": {
+       "id": "f202d233-4a41-43ca-bb9f-6474f70a681a",
+       "path": "f202d233-4a41-43ca-bb9f-6474f70a681a",
+       "humanReadablePath": "",
+       "title": "Linkedin",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2_99fc6622-7953-4df1-9da4-94bd585c1de4",
+      "field": {
+       "id": "626f4928-8917-40bf-b2ee-76bd728ea11d",
+       "path": "99fc6622-7953-4df1-9da4-94bd585c1de4",
+       "humanReadablePath": "",
+       "title": "Github Link",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2__systemfield_resume",
+      "field": {
+       "id": "9f1acb88-89e5-4520-b117-30623b187d79",
+       "path": "_systemfield_resume",
+       "humanReadablePath": "Resume",
+       "title": "Resume",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "File",
+       "__autoSerializationID": "FileField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2__systemfield_location",
+      "field": {
+       "id": "bfc2a3aa-030a-49ba-b089-8136a5f99d48",
+       "path": "_systemfield_location",
+       "humanReadablePath": "Location",
+       "title": "Location",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Location",
+       "locationTypes": [
+        "Country",
+        "Region",
+        "City"
+       ],
+       "__autoSerializationID": "LocationField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2_84467dbc-cb9f-41af-8f8e-7e88768f9f75",
+      "field": {
+       "id": "84467dbc-cb9f-41af-8f8e-7e88768f9f75",
+       "path": "84467dbc-cb9f-41af-8f8e-7e88768f9f75",
+       "humanReadablePath": "",
+       "title": "Are you able to work in our San Francisco office 3 - 5 days a week?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Boolean",
+       "__autoSerializationID": "BooleanField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2_6c450ee8-96d2-49e1-a297-8d057de59671",
+      "field": {
+       "id": "6c450ee8-96d2-49e1-a297-8d057de59671",
+       "path": "6c450ee8-96d2-49e1-a297-8d057de59671",
+       "humanReadablePath": "",
+       "title": "Are you  authorized to work in the US?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Boolean",
+       "__autoSerializationID": "BooleanField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d1b46785-e4fd-4ced-9dca-8c63aa1747c2_c84593d4-c942-4753-b67a-52b362bfab3d",
+      "field": {
+       "id": "ac099b0e-8311-4051-bf5e-61475c52b15a",
+       "path": "c84593d4-c942-4753-b67a-52b362bfab3d",
+       "humanReadablePath": "",
+       "title": "Will you now or in the future require visa sponsorship?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Boolean",
+       "__autoSerializationID": "BooleanField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     }
+    ]
+   }
+  ]
+ },
+ "surveyForms": [
+  {
+   "id": "a71b9753-03c1-4ae2-a35a-085df534e1fe",
+   "sections": [
+    {
+     "title": null,
+     "fieldEntries": [
+      {
+       "id": "a71b9753-03c1-4ae2-a35a-085df534e1fe__systemfield_eeoc_gender",
+       "field": {
+        "id": "23c9cf7e-81e0-41b9-99bf-d5f3df67763a",
+        "path": "_systemfield_eeoc_gender",
+        "humanReadablePath": "Gender",
+        "title": "Gender",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "ValueSelect",
+        "selectableValues": [
+         {
+          "label": "Male",
+          "value": "male"
+         },
+         {
+          "label": "Female",
+          "value": "female"
+         },
+         {
+          "label": "Decline to self-identify",
+          "value": "decline_to_self_identify"
+         }
+        ],
+        "__autoSerializationID": "ValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": "<p>Input gender</p>"
+      },
+      {
+       "id": "a71b9753-03c1-4ae2-a35a-085df534e1fe__systemfield_eeoc_race",
+       "field": {
+        "id": "65e7bd27-7d38-484b-baf8-fb7b77fca9da",
+        "path": "_systemfield_eeoc_race",
+        "humanReadablePath": "Race",
+        "title": "Race",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "ValueSelect",
+        "selectableValues": [
+         {
+          "label": "Hispanic or Latino",
+          "value": "hispanic_or_latino"
+         },
+         {
+          "label": "White (Not Hispanic or Latino)",
+          "value": "white"
+         },
+         {
+          "label": "Black or African American (Not Hispanic or Latino)",
+          "value": "black_or_african_american"
+         },
+         {
+          "label": "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+          "value": "native_hawaiian_or_other_pacific_islander"
+         },
+         {
+          "label": "Asian (Not Hispanic or Latino)",
+          "value": "asian"
+         },
+         {
+          "label": "American Indian or Alaska Native (Not Hispanic or Latino)",
+          "value": "american_indian_or_alaska_native"
+         },
+         {
+          "label": "Two or More Races (Not Hispanic or Latino)",
+          "value": "two_or_more_races"
+         },
+         {
+          "label": "Decline to self-identify",
+          "value": "decline_to_self_identify"
+         }
+        ],
+        "__autoSerializationID": "ValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": "<ul><li><p><strong>Hispanic or Latino</strong> - A person of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish culture or origin regardless of race.</p></li></ul><ul><li><p><strong>White</strong> (Not Hispanic or Latino) - A person having origins in any of the original peoples of Europe, the Middle East, or North Africa.</p></li><li><p><strong>Black or African American</strong> (Not Hispanic or Latino) - A person having origins in any of the Black racial groups of Africa.</p></li><li><p><strong>Native Hawaiian or Other Pacific Islander</strong> (Not Hispanic or Latino) - A person having origins in any of the peoples of Hawaii, Guam, Samoa, or other Pacific Islands.</p></li><li><p><strong>Asian</strong> (Not Hispanic or Latino) - A person having origins in any of the original peoples of the Far East, Southeast Asia, or the Indian Subcontinent, including, for example, Cambodia, China, India, Japan, Korea, Malaysia, Pakistan, the Philippine Islands, Thailand, and Vietnam.</p></li><li><p><strong>American Indian or Alaska Native</strong> (Not Hispanic or Latino) - A person having origins in any of the original peoples of North and South America (including Central America), and who maintain tribal affiliation or community attachment.</p></li><li><p><strong>Two or More Races</strong> (Not Hispanic or Latino) - All persons who identify with more than one of the above five races.</p></li></ul>"
+      }
+     ]
+    },
+    {
+     "title": null,
+     "fieldEntries": [
+      {
+       "id": "a71b9753-03c1-4ae2-a35a-085df534e1fe__systemfield_eeoc_veteran_status",
+       "field": {
+        "id": "78835697-e3d6-4a79-88bd-935305672082",
+        "path": "_systemfield_eeoc_veteran_status",
+        "humanReadablePath": "Veteran Status",
+        "title": "Veteran Status",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "ValueSelect",
+        "selectableValues": [
+         {
+          "label": "I identify as one or more of the classifications of protected veteran listed above",
+          "value": "protected_veteran"
+         },
+         {
+          "label": "I am not a protected veteran",
+          "value": "non_protected_veteran"
+         },
+         {
+          "label": "I decline to self-identify for protected veteran status",
+          "value": "decline_to_self_identify"
+         }
+        ],
+        "__autoSerializationID": "ValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

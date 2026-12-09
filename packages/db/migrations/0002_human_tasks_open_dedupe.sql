@@ -1,0 +1,2 @@
+ALTER TABLE "human_tasks" DROP CONSTRAINT "human_tasks_dedupe_key_unique";--> statement-breakpoint
+CREATE UNIQUE INDEX "human_tasks_open_dedupe_uq" ON "human_tasks" USING btree ("dedupe_key") WHERE status = 'open' AND dedupe_key IS NOT NULL;

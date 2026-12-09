@@ -1,0 +1,24 @@
+{
+  "title": "Senior Full-Stack Developer",
+  "company": "FutureTech Inc.",
+  "description": "We are seeking a Senior Full-Stack Developer to join our team. The ideal candidate should have extensive experience with modern web frameworks and cloud technologies. You will be responsible for developing scalable web applications, mentoring junior developers, and collaborating with product teams.",
+  "requirements": [
+    "5+ years of experience in full-stack development",
+    "Proficiency in JavaScript/TypeScript and Python",
+    "Experience with React and Node.js",
+    "Knowledge of cloud platforms (AWS or GCP)",
+    "Understanding of CI/CD practices",
+    "Strong problem-solving skills"
+  ],
+  "responsibilities": [
+    "Develop and maintain web applications",
+    "Mentor junior developers",
+    "Collaborate with product teams",
+    "Implement security best practices"
+  ],
+  "preferred": [
+    "Experience with Kubernetes and Docker",
+    "Knowledge of microservices architecture",
+    "Familiarity with testing frameworks"
+  ]
+}

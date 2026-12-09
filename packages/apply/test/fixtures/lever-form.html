@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Fixture Engineer - Lever-like apply</title>
+<style>body{font-family:sans-serif;max-width:680px;margin:20px auto}.hidden{display:none}.invisible-resume-upload{position:absolute;left:-9999px}
+.resume-upload-success,.resume-upload-failure,.resume-upload-working{display:none}.dropdown-results div{border:1px solid #888;padding:3px;cursor:pointer}</style></head>
+<body>
+<form id="application-form" enctype="multipart/form-data" method="GET" action="lever-thanks.html"><div class="section page-centered application-form"><h4>Submit your application</h4><ul>
+<li class="application-question resume"><label><div class="application-label">Resume/CV <span class="required">&#10033;</span></div><div class="application-field"><a href="#" class="postings-btn visible-resume-upload"><span class="filename"></span><span class="default-label">ATTACH RESUME/CV</span><input class="application-file-input invisible-resume-upload" data-qa="input-resume" id="resume-upload-input" name="resume" tabindex="-1" type="file"></a><span class="resume-upload-failure"><div class="resume-upload-label">Could not auto-read resume.</div></span><span class="resume-upload-success"><div class="resume-upload-label">Success!</div></span></div></label></li>
+<li class="application-question"><label><div class="application-label">Full name<span class="required">&#10033;</span></div><div class="application-field"><input type="text" data-qa="name-input" name="name" required></div></label></li>
+<li class="application-question"><label><div class="application-label">Email<span class="required">&#10033;</span></div><div class="application-field"><input name="email" data-qa="email-input" type="email" required></div></label></li>
+<li class="application-question"><label><div class="application-label">Phone <span class="required">&#10033;</span></div><div class="application-field"><input type="text" data-qa="phone-input" name="phone" required></div></label></li>
+<li class="application-question" data-qa="structured-contact-location-question"><label><div class="application-label">Current location <span class="required">&#10033;</span></div><div class="application-field"><input class="location-input" data-qa="location-input" id="location-input" type="text" maxlength="100" name="location" required><input id="selected-location" type="hidden" name="selectedLocation"><div class="dropdown-container"><div class="dropdown-results"></div></div></div></label></li>
+<li class="application-question"><label><div class="application-label">Current company <span class="required">&#10033;</span></div><div class="application-field"><input type="text" data-qa="org-input" name="org" required></div></label></li>
+</ul></div>
+<div class="section page-centered application-form"><h4>Links</h4><ul>
+<li class="application-question"><label><div class="application-label">LinkedIn URL</div><div class="application-field"><input type="text" name="urls[LinkedIn]"></div></label></li>
+<li class="application-question"><label><div class="application-label">GitHub URL</div><div class="application-field"><input type="text" name="urls[GitHub]"></div></label></li>
+</ul></div>
+<div class="section page-centered application-form" data-qa="additional-cards"><h4 data-qa="card-name">Questions</h4>
+<input type="hidden" value="{}" name="cards[aaa][baseTemplate]"><ul>
+<li class="application-question custom-question"><div><div class="application-label full-width multiple-choice"><div class="text">Are you legally authorized to work in the United States?<span class="required">&#10033;</span></div></div><div class="application-field full-width required-field"><ul data-qa="multiple-choice"><li><label><input type="radio" name="cards[aaa][field0]" value="Yes" required="required" /><span class="application-answer-alternative">Yes</span></label></li><li><label><input type="radio" name="cards[aaa][field0]" value="No" required="required" /><span class="application-answer-alternative">No</span></label></li></ul></div></div></li>
+<li class="application-question custom-question"><div><div class="application-label full-width text"><div class="text">What are your salary expectations?</div></div><div class="application-field full-width"><input type="text" name="cards[aaa][field1]" /></div></div></li>
+<li class="application-question custom-question"><div><div class="application-label full-width dropdown"><div class="text">How did you hear about this opportunity?</div></div><div class="application-field full-width"><div class="application-dropdown"><select name="cards[aaa][field2]"><option value="">Select...</option><option value="LinkedIn">LinkedIn</option><option value="Other">Other</option></select></div></div></div></li>
+<li class="application-question custom-question"><div><div class="application-label full-width multiple-select"><div class="text">Which languages do you use? (Check all that apply)</div></div><div class="application-field full-width"><ul data-qa="checkboxes"><li><label><input type="checkbox" name="cards[aaa][field3]" value="Python" /><span class="application-answer-alternative">Python</span></label></li><li><label><input type="checkbox" name="cards[aaa][field3]" value="Go" /><span class="application-answer-alternative">Go</span></label></li></ul></div></div></li>
+</ul></div>
+<div class="section page-centered application-form" data-qa="additional-cards"><h4>Demographic Questions</h4><ul>
+<li class="application-question"><div class="application-label full-width multiple-choice"><div class="text">What best describes your gender?</div></div><div class="application-field full-width"><ul data-qa="multiple-choice"><li><label><input type="radio" name="surveysResponses[s1][responses][field0]" value="Woman" /><span class="application-answer-alternative">Woman</span></label></li><li><label><input type="radio" name="surveysResponses[s1][responses][field0]" value="Man" /><span class="application-answer-alternative">Man</span></label></li><li><label><input type="radio" name="surveysResponses[s1][responses][field0]" value="Prefer not to disclose" /><span class="application-answer-alternative">Prefer not to disclose</span></label></li></ul></div></li>
+</ul></div>
+<input type="hidden" name="accountId" value="acct-1"><input type="hidden" name="origin"><input type="hidden" name="timezone" id="applicant-timezone" value="">
+<input id="hcaptchaResponseInput" type="hidden" name="h-captcha-response" value=""><button id="hcaptchaSubmitBtn" type="submit" class="hidden"></button>
+<div class="section page-centered application-form" data-qa="consent-section"><ul><li class="application-question"><div class="application-field full-width"><p>By applying, your data will be processed as per our Privacy Policy.</p><ul><li><label><span class="">We have your consent to contact you about future job opportunities.</span><input type="hidden" name="consent[marketing]" value="0"><input type="checkbox" name="consent[marketing]" value="1"></label></li></ul></div></li></ul></div>
+<div id="h-captcha" class="h-captcha" data-sitekey="fixture"></div>
+<div class="section page-centered application-form last-section-apply"><button id="btn-submit" type="button" class="postings-btn template-btn-submit" data-qa="btn-submit">Submit application</button></div>
+</form>
+<script>
+var form = document.getElementById('application-form');
+// Resume parsing simulation: Lever auto-fills some inputs after an upload.
+form.querySelector('[name=resume]').addEventListener('change', function () {
+  setTimeout(function () {
+    form.querySelector('[name=org]').value = 'Parsed Employer Inc';
+    form.querySelector('[name="urls[GitHub]"]').value = 'https://github.com/parsed-from-resume';
+    form.querySelector('.resume-upload-success').style.display = 'block';
+  }, 150);
+});
+var CITIES = ['Markham, Ontario, Canada', 'Markham, ON, Canada', 'Markham, Illinois, United States'];
+var loc = form.querySelector('[name=location]'), dd = form.querySelector('.dropdown-results');
+loc.addEventListener('input', function () {
+  dd.innerHTML = '';
+  CITIES.filter(function (c) { return c.toLowerCase().indexOf(loc.value.toLowerCase().slice(0, 4)) === 0; }).forEach(function (c) {
+    var d = document.createElement('div'); d.textContent = c;
+    d.addEventListener('click', function () { loc.value = c; form.querySelector('[name=selectedLocation]').value = JSON.stringify({ name: c }); dd.innerHTML = ''; });
+    dd.appendChild(d);
+  });
+});
+document.getElementById('btn-submit').addEventListener('click', function () { document.getElementById('hcaptchaSubmitBtn').click(); });
+form.addEventListener('submit', function () { window.__submitted = true; });
+</script>
+</body></html>

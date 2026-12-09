@@ -1,0 +1,33 @@
+{
+  "_synthetic": true,
+  "count": 2,
+  "results": [
+    {
+      "id": 4812345678,
+      "title": "<strong>Senior</strong> Machine Learning Engineer",
+      "description": "Join our team to build ML platforms&hellip; (truncated by Adzuna at ~500 chars)",
+      "redirect_url": "https://www.adzuna.ca/land/ad/4812345678?se=abc&utm_medium=api",
+      "created": "2026-10-05T08:00:00Z",
+      "company": { "display_name": "Globex Corporation" },
+      "location": { "display_name": "Toronto, Ontario", "area": ["Canada", "Ontario", "Toronto"] },
+      "salary_min": 140000,
+      "salary_max": 170000,
+      "salary_is_predicted": "0",
+      "contract_time": "full_time",
+      "contract_type": "permanent"
+    },
+    {
+      "id": 4812345999,
+      "title": "AI Engineer",
+      "description": "Remote role, predicted salary only.",
+      "redirect_url": "https://www.adzuna.ca/land/ad/4812345999?se=def",
+      "created": "2026-10-04T08:00:00Z",
+      "company": { "display_name": "Hooli" },
+      "location": { "display_name": "Canada", "area": ["Canada"] },
+      "salary_min": 90000,
+      "salary_max": 99000,
+      "salary_is_predicted": "1",
+      "contract_time": "full_time"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Fixture Job Application - Greenhouse-like</title>
+<style>body{font-family:sans-serif;max-width:640px;margin:20px auto}.field{margin:12px 0}.select__listbox{border:1px solid #888;background:#fff}.select__option{padding:4px 8px;cursor:pointer}.visually-hidden{position:absolute;left:-9999px}</style></head>
+<body>
+<h1>Fixture Engineer</h1>
+<form id="application-form" action="greenhouse-confirmation.html" method="get">
+  <div class="field"><label for="first_name">First Name</label><input class="input" type="text" id="first_name"></div>
+  <div class="field"><label for="last_name">Last Name</label><input class="input" type="text" id="last_name"></div>
+  <div class="field"><label for="email">Email</label><input class="input" type="text" id="email"></div>
+  <div class="field"><label for="phone">Phone</label><input class="input" type="tel" id="phone"></div>
+  <div class="field"><label>Resume/CV</label><input type="file" id="resume" class="visually-hidden"><textarea id="resume_text"></textarea></div>
+  <div class="field"><label for="question_1">LinkedIn Profile</label><input class="input" type="text" id="question_1"></div>
+  <div class="field"><label for="question_2">What are your salary expectations for this role?</label><input class="input" type="text" id="question_2"></div>
+
+  <!-- React-select-like combobox (mirrors Greenhouse job-boards markup) -->
+  <div class="field" data-combo="question_3">
+    <label id="question_3-label" for="question_3">Are you legally authorized to work in the United States?</label>
+    <div class="select__control"><div class="select__value-container">
+      <div class="select__placeholder">Select...</div>
+      <div class="select__input-container"><input class="select__input" type="text" id="question_3" role="combobox" aria-haspopup="true" aria-expanded="false" aria-controls="react-select-question_3-listbox" autocomplete="off"></div>
+    </div></div>
+    <div id="react-select-question_3-listbox" class="select__listbox" role="listbox" hidden></div>
+  </div>
+
+  <!-- Native select -->
+  <div class="field"><label for="question_4">Are you open to relocation?</label>
+    <select id="question_4"><option value="">Select...</option><option value="1">Yes</option><option value="2">No</option></select></div>
+
+  <!-- Demographic combobox -->
+  <div class="field" data-combo="question_5">
+    <label id="question_5-label" for="question_5">Gender</label>
+    <div class="select__control"><div class="select__value-container">
+      <div class="select__placeholder">Select...</div>
+      <div class="select__input-container"><input class="select__input" type="text" id="question_5" role="combobox" aria-haspopup="true" aria-expanded="false" aria-controls="react-select-question_5-listbox" autocomplete="off"></div>
+    </div></div>
+    <div id="react-select-question_5-listbox" class="select__listbox" role="listbox" hidden></div>
+  </div>
+
+  <div class="field"><label for="location">Location</label><input class="input" type="text" id="location"></div>
+  <button type="submit" class="btn">Submit application</button>
+</form>
+<script>
+var OPTS = {
+  question_3: ['Yes', 'No'],
+  question_5: ['Male', 'Female', 'Decline To Self Identify']
+};
+document.getElementById('application-form').addEventListener('submit', function () {
+  window.__submitted = true;
+  try { localStorage.setItem('gh_fixture_submitted', '1'); } catch (e) {}
+});
+document.querySelectorAll('[data-combo]').forEach(function (box) {
+  var id = box.dataset.combo, input = document.getElementById(id), list = document.getElementById('react-select-' + id + '-listbox');
+  var vc = box.querySelector('.select__value-container');
+  function choose(o) {
+    var ph = vc.querySelector('.select__placeholder'); if (ph) ph.remove();
+    var old = vc.querySelector('.select__single-value'); if (old) old.remove();
+    var sv = document.createElement('div'); sv.className = 'select__single-value'; sv.textContent = o; vc.prepend(sv);
+    input.value = ''; list.hidden = true; input.setAttribute('aria-expanded', 'false');
+  }
+  function render(q) {
+    list.innerHTML = '';
+    OPTS[id].filter(function (o) { return o.toLowerCase().indexOf((q || '').toLowerCase()) >= 0; }).forEach(function (o) {
+      var d = document.createElement('div'); d.className = 'select__option'; d.setAttribute('role', 'option'); d.textContent = o;
+      d.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      d.addEventListener('click', function () { choose(o); });
+      list.appendChild(d);
+    });
+    list.hidden = false; input.setAttribute('aria-expanded', 'true');
+  }
+  input.addEventListener('click', function () { render(input.value); });
+  input.addEventListener('input', function () { render(input.value); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') list.hidden = true;
+    if (e.key === 'Enter') { e.preventDefault(); var f = list.querySelector('[role=option]'); if (f) choose(f.textContent); }
+  });
+});
+</script>
+</body></html>

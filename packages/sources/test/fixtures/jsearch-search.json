@@ -1,0 +1,69 @@
+{
+  "_synthetic": true,
+  "status": "OK",
+  "data": [
+    {
+      "job_id": "js-acme-4001",
+      "employer_name": "Acme Robotics",
+      "job_title": "Senior AI Software Engineer",
+      "job_description": "Truncated by nothing: JSearch carries the aggregator copy of the description. Build LLM agents.",
+      "job_apply_link": "https://www.linkedin.com/jobs/view/3900001",
+      "job_apply_is_direct": false,
+      "apply_options": [
+        { "publisher": "LinkedIn", "apply_link": "https://www.linkedin.com/jobs/view/3900001", "is_direct": false },
+        { "publisher": "Acme Robotics Careers", "apply_link": "https://boards.greenhouse.io/acme/jobs/4001?gh_src=abc&utm_source=google", "is_direct": true }
+      ],
+      "job_city": "Toronto",
+      "job_state": "ON",
+      "job_country": "CA",
+      "job_is_remote": false,
+      "job_posted_at_datetime_utc": "2026-10-05T14:00:00.000Z",
+      "job_employment_type": "FULLTIME",
+      "job_min_salary": 150000,
+      "job_max_salary": 190000,
+      "job_salary_currency": "CAD",
+      "job_salary_period": "YEAR",
+      "job_google_link": "https://www.google.com/search?q=senior+ai+software+engineer&ibp=htl;jobs#htidocid=abc"
+    },
+    {
+      "job_id": "js-board-only-1",
+      "employer_name": "Initech",
+      "job_title": "Applied ML Engineer",
+      "job_description": "Only a LinkedIn listing exists for this posting.",
+      "job_apply_link": "https://www.linkedin.com/jobs/view/3900002",
+      "job_apply_is_direct": false,
+      "apply_options": [
+        { "publisher": "LinkedIn", "apply_link": "https://www.linkedin.com/jobs/view/3900002", "is_direct": false },
+        { "publisher": "Indeed", "apply_link": "https://ca.indeed.com/viewjob?jk=abcdef", "is_direct": false }
+      ],
+      "job_city": null,
+      "job_state": null,
+      "job_country": "US",
+      "job_is_remote": true,
+      "job_posted_at_datetime_utc": "2026-10-04T09:30:00.000Z",
+      "job_employment_type": "FULLTIME",
+      "job_min_salary": 60,
+      "job_max_salary": 80,
+      "job_salary_currency": "USD",
+      "job_salary_period": "HOUR"
+    },
+    {
+      "job_id": "js-company-redirect-3",
+      "employer_name": "Globex",
+      "job_title": "Staff LLM Engineer",
+      "job_description": "Company careers page that bounces to Lever.",
+      "job_apply_link": "https://careers.globex.example/apply/77",
+      "job_apply_is_direct": true,
+      "apply_options": [
+        { "publisher": "Globex Careers", "apply_link": "https://careers.globex.example/apply/77", "is_direct": true }
+      ],
+      "job_city": "Markham",
+      "job_state": "ON",
+      "job_country": "CA",
+      "job_is_remote": false,
+      "job_posted_at_datetime_utc": "2026-10-03T12:00:00.000Z",
+      "job_employment_type": "CONTRACTOR"
+    },
+    { "job_id": "js-broken", "employer_name": "NoTitle Inc" }
+  ]
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Senior Engineer - Acme Corp - Indeed (synthetic fixture)</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  .ia-Questions-item { margin: 12px 0; }
+  .ia-FormError { color: #b00; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>Senior Engineer</h1>
+<p>Acme Corp - Toronto, ON</p>
+<button id="indeedApplyButton">Apply now</button>
+
+<div id="ia-container" class="hidden">
+  <div id="body"></div>
+</div>
+
+<script>
+  // Synthetic stand-in for the smartapply.indeed.com wizard (rendered in-page). Query flags: ?two=1 (two Submit
+  // buttons), ?captcha=3 (a CAPTCHA frame appears when step 3 is entered).
+  const q = new URLSearchParams(location.search);
+  window.__submitted = 0;
+  window.__step = 0;
+  const container = document.getElementById('ia-container');
+  const body = document.getElementById('body');
+  const STEPS = [
+    () => `
+      <h2>Add your contact information</h2>
+      <div class="ia-Questions-item">
+        <label for="first">First name</label><input id="first" name="first" type="text" required>
+      </div>
+      <div class="ia-Questions-item">
+        <label for="last">Last name</label><input id="last" name="last" type="text" required>
+      </div>
+      <div class="ia-Questions-item">
+        <label for="mail">Email</label><input id="mail" name="mail" type="email" required>
+      </div>
+      <button id="next">Continue</button>`,
+    () => `
+      <h2>Add a resume</h2>
+      <div class="ia-Questions-item">
+        <p>Your Indeed Resume is selected.</p>
+        <label for="file">Upload a resume</label>
+        <input id="file" type="file" style="opacity:0;position:absolute;width:1px;height:1px">
+        <span id="fname"></span>
+      </div>
+      <button id="next">Continue</button>`,
+    () => `
+      <h2>Questions from the employer</h2>
+      <div class="ia-Questions-item">
+        <label for="py">How many years of Python experience do you have?</label>
+        <input id="py" name="py" type="number" required>
+      </div>
+      <fieldset class="ia-Questions-item">
+        <legend>Are you authorized to work in Canada?</legend>
+        <input type="radio" id="a-yes" name="auth" required><label for="a-yes">Yes</label>
+        <input type="radio" id="a-no" name="auth"><label for="a-no">No</label>
+      </fieldset>
+      <button id="next">Continue</button>`,
+    () => `
+      <h2>Review your application</h2>
+      <p>Please review before submitting.</p>
+      <button id="submit">Submit your application</button>
+      ${q.get('two') ? '<button id="submit2">Submit your application</button>' : ''}`,
+  ];
+  function render() {
+    body.innerHTML = STEPS[window.__step]();
+    const next = document.getElementById('next');
+    if (next) next.onclick = onNext;
+    for (const id of ['submit', 'submit2']) { const b = document.getElementById(id); if (b) b.onclick = onSubmit; }
+    const file = document.getElementById('file');
+    if (file) file.onchange = () => { document.getElementById('fname').textContent = file.files[0].name; };
+  }
+  function onNext() {
+    body.querySelectorAll('.ia-FormError').forEach((e) => e.remove());
+    let bad = false;
+    for (const el of body.querySelectorAll('input[required]')) {
+      if (el.type === 'radio') { if (!body.querySelector('input[name="' + el.name + '"]:checked')) bad = true; }
+      else if (!String(el.value).trim()) bad = true;
+    }
+    if (bad) {
+      const m = document.createElement('div');
+      m.className = 'ia-FormError';
+      m.setAttribute('role', 'alert');
+      m.textContent = 'Please answer this question';
+      body.appendChild(m);
+      return;
+    }
+    window.__step++;
+    render();
+    if (String(window.__step + 1) === q.get('captcha')) {
+      const f = document.createElement('iframe');
+      f.setAttribute('src', 'about:blank#recaptcha');
+      f.setAttribute('title', 'reCAPTCHA challenge');
+      f.width = 300; f.height = 120;
+      body.appendChild(f);
+    }
+  }
+  function onSubmit() {
+    window.__submitted++;
+    body.innerHTML = '<h2>Your application has been submitted</h2><p>Good luck!</p>';
+  }
+  document.getElementById('indeedApplyButton').onclick = () => { window.__step = 0; container.classList.remove('hidden'); render(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "@career-ops/sources",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@career-ops/core": "*",
+    "@career-ops/db": "*",
+    "drizzle-orm": "^0.44.0",
+    "node-html-parser": "^9.0.4",
+    "zod": "^4.1.0"
+  }
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Senior Engineer | Acme | LinkedIn (synthetic fixture)</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  .jobs-easy-apply-modal { border: 1px solid #333; padding: 16px; width: 520px; margin-top: 16px; }
+  .fb-dash-form-element { margin: 12px 0; }
+  .artdeco-inline-feedback--error { color: #b00; }
+  .hidden { display: none; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<h1 class="job-title">Senior Engineer</h1>
+<p>Acme Corp - Toronto, Ontario, Canada - Reposted 2 days ago</p>
+<button class="jobs-apply-button" id="easy-apply" aria-label="Easy Apply to Senior Engineer at Acme Corp">Easy Apply</button>
+
+<div class="jobs-easy-apply-modal hidden" role="dialog" aria-labelledby="easy-apply-header" id="modal">
+  <button aria-label="Dismiss" id="dismiss">X</button>
+  <div id="body"></div>
+</div>
+
+<div role="dialog" id="save-dialog" class="hidden">
+  <h2>Save this application?</h2>
+  <button id="save">Save</button>
+  <button id="discard">Discard</button>
+</div>
+
+<script>
+  // Synthetic stand-in for LinkedIn's Easy Apply wizard. Query flags: ?two=1 (two Submit buttons),
+  // ?captcha=3 (a CAPTCHA frame appears when step 3 is entered).
+  const q = new URLSearchParams(location.search);
+  window.__submitted = 0;
+  window.__discarded = 0;
+  window.__saved = 0;
+  window.__step = 0;
+  const modal = document.getElementById('modal');
+  const body = document.getElementById('body');
+  const STEPS = [
+    () => `
+      <h3>Contact info</h3>
+      <div class="fb-dash-form-element">
+        <label for="email">Email address<span class="visually-hidden">Email address</span></label>
+        <select id="email" required>
+          <option value="">Select an option</option>
+          <option>candidate@example.com</option>
+          <option>other@example.com</option>
+        </select>
+      </div>
+      <div class="fb-dash-form-element">
+        <label for="phone">Mobile phone number</label>
+        <input id="phone" type="text" required>
+      </div>
+      <div class="fb-dash-form-element">
+        <label for="city">City</label>
+        <input id="city" type="text">
+      </div>
+      <button aria-label="Continue to next step" id="next">Next</button>`,
+    () => `
+      <h3>Resume</h3>
+      <div class="fb-dash-form-element">
+        <p>Be sure to include an updated resume</p>
+        <div id="cards"><span>resume-old.pdf (selected)</span></div>
+        <label for="file">Upload resume</label>
+        <input id="file" type="file" style="opacity:0;position:absolute;width:1px;height:1px">
+      </div>
+      <button aria-label="Continue to next step" id="next">Next</button>`,
+    () => `
+      <h3>Additional questions</h3>
+      <div class="fb-dash-form-element">
+        <label for="years">How many years of experience do you have with Python?</label>
+        <input id="years" type="number" required>
+      </div>
+      <fieldset class="fb-dash-form-element">
+        <legend>Are you legally authorized to work in Canada?</legend>
+        <input type="radio" id="auth-yes" name="auth" required><label for="auth-yes">Yes</label>
+        <input type="radio" id="auth-no" name="auth"><label for="auth-no">No</label>
+      </fieldset>
+      <div class="fb-dash-form-element">
+        <label for="notice">Notice period</label>
+        <select id="notice">
+          <option value="">Select an option</option>
+          <option>Immediately</option>
+          <option>2 weeks</option>
+          <option>1 month</option>
+        </select>
+      </div>
+      <div class="fb-dash-form-element">
+        <label for="why">Why are you interested in this role?</label>
+        <textarea id="why"></textarea>
+      </div>
+      <button aria-label="Review your application" id="next">Review</button>`,
+    () => `
+      <h3>Review your application</h3>
+      <p>Contact info, resume and questions (read-only summary).</p>
+      <div class="fb-dash-form-element">
+        <input type="checkbox" id="follow" checked><label for="follow">Follow Acme Corp to stay up to date with their latest news.</label>
+      </div>
+      <button aria-label="Submit application" id="submit">Submit application</button>
+      ${q.get('two') ? '<button aria-label="Submit application" id="submit2">Submit application</button>' : ''}`,
+  ];
+  function render() {
+    body.innerHTML = STEPS[window.__step]();
+    const next = document.getElementById('next');
+    if (next) next.onclick = onNext;
+    const submit = document.getElementById('submit');
+    if (submit) submit.onclick = onSubmit;
+    const submit2 = document.getElementById('submit2');
+    if (submit2) submit2.onclick = onSubmit;
+    const file = document.getElementById('file');
+    if (file) file.onchange = () => { document.getElementById('cards').innerHTML = '<span>' + file.files[0].name + ' (selected)</span>'; };
+  }
+  function invalid() {
+    const bad = [];
+    for (const el of body.querySelectorAll('input[required], select[required]')) {
+      if (el.type === 'radio') {
+        if (!body.querySelector('input[name="' + el.name + '"]:checked')) bad.push(el);
+      } else if (!String(el.value).trim()) bad.push(el);
+    }
+    return bad;
+  }
+  function onNext() {
+    body.querySelectorAll('.artdeco-inline-feedback--error').forEach((e) => e.remove());
+    const bad = invalid();
+    if (bad.length) {
+      const m = document.createElement('div');
+      m.className = 'artdeco-inline-feedback--error';
+      m.textContent = 'Please enter a valid answer';
+      body.appendChild(m);
+      return;
+    }
+    window.__step++;
+    render();
+    if (String(window.__step + 1) === q.get('captcha')) {
+      const f = document.createElement('iframe');
+      f.setAttribute('src', 'about:blank#recaptcha');
+      f.setAttribute('title', 'reCAPTCHA challenge');
+      f.width = 300; f.height = 120;
+      body.appendChild(f);
+    }
+  }
+  function onSubmit() {
+    window.__submitted++;
+    body.innerHTML = '<h2>Application sent</h2><p>Your application was sent to Acme Corp</p><button id="done">Done</button>';
+  }
+  document.getElementById('easy-apply').onclick = () => { window.__step = 0; modal.classList.remove('hidden'); render(); };
+  document.getElementById('dismiss').onclick = () => { document.getElementById('save-dialog').classList.remove('hidden'); };
+  document.getElementById('discard').onclick = () => { window.__discarded++; document.getElementById('save-dialog').classList.add('hidden'); modal.classList.add('hidden'); };
+  document.getElementById('save').onclick = () => { window.__saved++; document.getElementById('save-dialog').classList.add('hidden'); modal.classList.add('hidden'); };
+</script>
+</body>
+</html>

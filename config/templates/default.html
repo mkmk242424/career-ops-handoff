@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}"><head><meta charset="UTF-8"><title>{{NAME}} - Resume</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; font-size: 10pt; line-height: 1.25; color: #1A1A1A; background: #fff; }
+  .page { padding: 0 0.275in; }
+  .header { text-align: center; margin-bottom: 10pt; page-break-inside: avoid; }
+  .name { font-size: 24pt; font-weight: 700; color: #1F4E79; }
+  .headline { font-size: 11pt; color: #2E75B6; margin-top: 2pt; }
+  .contact { font-size: 9pt; color: #444444; margin-top: 3pt; }
+  .contact a { color: #2E75B6; text-decoration: none; }
+  .section-title { font-size: 11pt; font-weight: 700; text-transform: uppercase; color: #1F4E79; margin: 11pt 0 4pt; border-bottom: 1pt solid #2E75B6; padding-bottom: 2pt; }
+  .summary { margin-bottom: 2pt; }
+  .skill-row { margin: 1pt 0; }
+  .skill-label { font-weight: 700; color: #1F4E79; }
+  .job { margin: 5pt 0; page-break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; }
+  .org { font-weight: 700; }
+  .role { font-style: italic; color: #2E75B6; }
+  .meta { color: #444444; white-space: nowrap; padding-left: 10pt; }
+  ul { list-style: none; margin: 2pt 0 2pt 14pt; }
+  ul.plain { margin-left: 14pt; }
+  li { position: relative; margin: 1pt 0; padding-left: 10pt; page-break-inside: avoid; }
+  li::before { content: "\2022"; position: absolute; left: 0; color: #2E75B6; }
+</style></head><body><div class="page">
+<div class="header">
+  <div class="name">{{NAME}}</div>
+  <div class="headline">{{HEADLINE}}</div>
+  <div class="contact">{{PHONE}}<span class="sep">  |  </span>{{EMAIL}}<span class="sep">  |  </span>{{LOCATION}}<span class="sep">  |  </span><a href="{{LINKEDIN_URL}}">{{LINKEDIN_DISPLAY}}</a></div>
+</div>
+<div class="section-title">{{SECTION_SUMMARY}}</div>
+<div class="summary">{{SUMMARY_TEXT}}</div>
+<div class="section-title">{{SECTION_SKILLS}}</div>
+{{SKILLS}}
+<div class="section-title">{{SECTION_EXPERIENCE}}</div>
+{{EXPERIENCE}}
+<div class="section-title">{{SECTION_PROJECTS}}</div>
+{{PROJECTS}}
+<div class="section-title">{{SECTION_EDUCATION}}</div>
+{{EDUCATION}}
+<div class="section-title">{{SECTION_CERTIFICATIONS}}</div>
+{{CERTIFICATIONS}}
+<div class="section-title">{{SECTION_HIGHLIGHTS}}</div>
+{{HIGHLIGHTS}}
+</div></body></html>

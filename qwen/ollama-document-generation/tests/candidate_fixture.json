@@ -1,0 +1,41 @@
+{
+  "name": "Alexandra Morgan",
+  "background": "Senior Software Engineer with 5 years of experience in full-stack development, specializing in Python, React, and cloud infrastructure. Previously worked at TechCorp and InnovateX.",
+  "skills": [
+    "Python",
+    "React",
+    "Node.js",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "PostgreSQL",
+    "Git"
+  ],
+  "experience": [
+    {
+      "company": "TechCorp",
+      "position": "Senior Software Engineer",
+      "duration": "2020-2023",
+      "achievements": [
+        "Led development of a microservices architecture that reduced latency by 40%",
+        "Mentored junior developers and conducted code reviews",
+        "Implemented CI/CD pipelines that reduced deployment time by 50%"
+      ]
+    },
+    {
+      "company": "InnovateX",
+      "position": "Software Engineer",
+      "duration": "2018-2020",
+      "achievements": [
+        "Developed and maintained web applications using React and Node.js",
+        "Optimized database queries that improved performance by 30%",
+        "Collaborated with UX team to implement responsive designs"
+      ]
+    }
+  ],
+  "achievements": [
+    "Published 3 papers on distributed systems",
+    "Received 'Innovation Award' at TechCorp for best practices in DevOps",
+    "Led team that achieved 99.9% uptime for critical services"
+  ]
+}

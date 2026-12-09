@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme Careers - Workday (synthetic fixture)</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  .field { margin: 8px 0; }
+  label { display: block; }
+  [role="listbox"] { position: absolute; background: #fff; border: 1px solid #888; list-style: none; margin: 0; padding: 0; z-index: 10; min-width: 220px; }
+  [role="option"], [data-automation-id="promptOption"] { padding: 4px 8px; cursor: pointer; }
+  [data-automation-id="signInSubmitButton"], [data-automation-id="createAccountSubmitButton"] { display: inline-block; border: 1px solid #333; padding: 4px 10px; cursor: pointer; }
+  [data-automation-id="errorBanner"], [data-automation-id="errorMessage"] { color: #b00; }
+  .entry { border: 1px solid #ccc; margin: 8px 0; padding: 8px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var LS = window.localStorage;
+  var get = function (k, d) { try { var v = LS.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  var set = function (k, v) { LS.setItem(k, JSON.stringify(v)); };
+  var cfg = function () { return get('wd:cfg', {}); };
+  var accounts = function () { return get('wd:accounts', {}); };
+  var app = document.getElementById('app');
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var uid = 0;
+  var nid = function (p) { return p + '_' + (++uid); };
+
+  // ── widget builders (Workday-style data-automation-id markup) ──
+  function text(auto, label, o) {
+    o = o || {}; var id = nid('f');
+    return '<div class="field" data-automation-id="formField-' + auto + '"><label for="' + id + '">' + esc(label) + (o.req ? '<abbr title="required">*</abbr>' : '') + '</label>' +
+      '<input id="' + id + '" data-automation-id="' + auto + '" type="' + (o.type || 'text') + '"' + (o.req ? ' data-required="1"' : '') + ' value="' + esc(o.value || '') + '"></div>';
+  }
+  function area(auto, label, o) {
+    o = o || {}; var id = nid('f');
+    return '<div class="field" data-automation-id="formField-' + auto + '"><label for="' + id + '">' + esc(label) + (o.req ? '<abbr title="required">*</abbr>' : '') + '</label>' +
+      '<textarea id="' + id + '" data-automation-id="' + auto + '"' + (o.req ? ' data-required="1"' : '') + '></textarea></div>';
+  }
+  function listbox(auto, label, options, o) {
+    o = o || {}; var id = nid('lb');
+    return '<div class="field" data-automation-id="formField-' + auto + '"><label id="' + id + '_l">' + esc(label) + (o.req ? '<abbr title="required">*</abbr>' : '') + '</label>' +
+      '<button type="button" aria-haspopup="listbox" aria-labelledby="' + id + '_l" data-automation-id="' + auto + '" data-options="' + esc(JSON.stringify(options)) + '"' + (o.req ? ' data-required="1"' : '') + '>' + esc(o.value || 'Select One') + '</button></div>';
+  }
+  function prompt(auto, label, options, o) {
+    o = o || {}; var id = nid('ms');
+    return '<div class="field" data-automation-id="formField-' + auto + '"><label for="' + id + '">' + esc(label) + (o.req ? '<abbr title="required">*</abbr>' : '') + '</label>' +
+      '<div data-automation-id="multiSelectContainer" data-options="' + esc(JSON.stringify(options)) + '"' + (o.req ? ' data-required="1"' : '') + '><div class="pills"></div><input id="' + id + '" type="text" autocomplete="off"></div></div>';
+  }
+  function radio(auto, label, options, o) {
+    o = o || {}; var name = nid('rg');
+    var inner = options.map(function (op) { var id = nid('r'); return '<span><input type="radio" id="' + id + '" name="' + name + '" value="' + esc(op) + '"><label for="' + id + '">' + esc(op) + '</label></span>'; }).join('');
+    return '<div class="field" data-automation-id="formField-' + auto + '"><fieldset' + (o.req ? ' data-required="1"' : '') + '><legend>' + esc(label) + (o.req ? '<abbr title="required">*</abbr>' : '') + '</legend>' + inner + '</fieldset></div>';
+  }
+  function checkbox(auto, label, o) {
+    o = o || {}; var id = nid('c');
+    return '<div class="field" data-automation-id="formField-' + auto + '"><input type="checkbox" id="' + id + '" data-automation-id="' + auto + '"' + (o.req ? ' data-required="1"' : '') + '><label for="' + id + '" style="display:inline">' + esc(label) + (o.req ? '<abbr title="required">*</abbr>' : '') + '</label></div>';
+  }
+  function date(auto, label, parts, o) {
+    o = o || {};
+    var h = '<div class="field" data-automation-id="formField-' + auto + '"><label>' + esc(label) + (o.req ? '<abbr title="required">*</abbr>' : '') + '</label><span data-date-group="1"' + (o.req ? ' data-required="1"' : '') + '>';
+    if (parts.indexOf('m') >= 0) h += '<input data-automation-id="dateSectionMonth-input" placeholder="MM" size="2" aria-label="Month">';
+    if (parts.indexOf('d') >= 0) h += '<input data-automation-id="dateSectionDay-input" placeholder="DD" size="2" aria-label="Day">';
+    if (parts.indexOf('y') >= 0) h += '<input data-automation-id="dateSectionYear-input" placeholder="YYYY" size="4" aria-label="Year">';
+    return h + '</span></div>';
+  }
+  function file(label) {
+    return '<div data-automation-id="resumeSection"><h3>' + esc(label) + '</h3><input type="file" data-automation-id="file-upload-input-ref" data-required="1" aria-label="Select files"><div class="files"></div></div>';
+  }
+
+  // ── entries (work experience / education) ──
+  var expCounter = 2, eduCounter = 0; // numbering does not start at 1, like the real thing
+  function expEntry() {
+    var n = ++expCounter;
+    return '<div class="entry" data-automation-id="workExperience-' + n + '"><h4>Work Experience ' + n + '</h4>' +
+      text('jobTitle', 'Job Title', { req: 1 }) + text('companyName', 'Company', { req: 1 }) + text('location', 'Location') +
+      checkbox('currentlyWorkHere', 'I currently work here') +
+      date('startDate', 'From', ['m', 'y'], { req: 1 }) + '<div class="to">' + date('endDate', 'To', ['m', 'y'], { req: 1 }) + '</div>' +
+      area('roleDescription', 'Role Description') + '</div>';
+  }
+  function eduEntry() {
+    var n = ++eduCounter;
+    return '<div class="entry" data-automation-id="education-' + n + '"><h4>Education ' + n + '</h4>' +
+      text('schoolName', 'School or University', { req: 1 }) +
+      listbox('degree', 'Degree', ["Bachelor's Degree", "Master's Degree", 'High School Diploma'], { req: 1 }) +
+      prompt('fieldOfStudy', 'Field of Study', ['Computer Science', 'Mathematics', 'Engineering']) +
+      text('gradeAverage', 'Overall Result (GPA)') +
+      date('firstYearAttended', 'From', ['y']) + date('lastYearAttended', 'To', ['y']) + '</div>';
+  }
+
+  // ── views ──
+  var state = { view: 'job', step: 0, email: LS.getItem('wd:session') || '' };
+  var STEPS = ['My Information', 'My Experience', 'Application Questions', 'Voluntary Disclosures', 'Self Identify', 'Review'];
+
+  function render(html) { app.innerHTML = html; wire(); }
+  function setError(msg) {
+    var e = app.querySelector('[data-automation-id="errorMessage"]');
+    if (!e) { e = document.createElement('div'); e.setAttribute('data-automation-id', 'errorMessage'); e.setAttribute('role', 'alert'); app.prepend(e); }
+    e.textContent = msg;
+  }
+
+  function jobView() {
+    state.view = 'job';
+    render('<h1>Software Engineer</h1><p>R-1001 - Toronto, ON</p><p>Build things. ' + 'We are hiring. '.repeat(30) + '</p>' +
+      '<a href="#" role="button" data-automation-id="adventureButton">Apply</a>' +
+      '<div data-automation-id="utilityButtonSignIn" role="button">Sign In</div>');
+  }
+  function menuView() {
+    state.view = 'menu';
+    render('<h1>Software Engineer</h1><div role="dialog"><h2>Start Your Application</h2>' +
+      '<a href="#" data-automation-id="autofillWithResume">Autofill with Resume</a><br>' +
+      '<a href="#" data-automation-id="applyManually">Apply Manually</a><br>' +
+      '<a href="#" data-automation-id="useMyLastApplication">Use My Last Application</a></div>');
+  }
+  function signinView(msg) {
+    state.view = 'signin';
+    render('<div data-automation-id="signInContent"><h2>Sign In</h2>' +
+      (msg ? '<div data-automation-id="verifiedNote">' + esc(msg) + '</div>' : '') +
+      '<div class="field"><label for="si-e">Email Address</label><input id="si-e" data-automation-id="email" type="text"></div>' +
+      '<div class="field"><label for="si-p">Password</label><input id="si-p" data-automation-id="password" type="password"></div>' +
+      '<div data-automation-id="signInSubmitButton" role="button" tabindex="0" aria-label="Sign In">Sign In</div>' +
+      '<p><a href="#" data-automation-id="createAccountLink">Create Account</a> | <a href="#" data-automation-id="forgotPasswordLink">Forgot your password?</a></p></div>');
+  }
+  function createView() {
+    state.view = 'create';
+    if (cfg().huron) {
+      // Live Huron: the progress bar ("Create Account/Sign In" as step 1) renders before the form, and a
+      // transparent click_filter div sits over an aria-hidden submit button and takes the click.
+      var bar = '<div data-automation-id="applyFlowPage"><div data-automation-id="progressBar"><span data-automation-id="progressBarActiveStep">current step 1 of 6 Create Account/Sign In</span></div>';
+      render(bar + '</div>');
+      setTimeout(function () {
+        if (state.view !== 'create') return;
+        render(bar + '<div data-automation-id="signInContent"><h2>Create Account</h2>' +
+          '<div class="field"><label for="ca-e">Email Address</label><input id="ca-e" data-automation-id="email" type="text"></div>' +
+          '<div class="field"><label for="ca-p">Password</label><input id="ca-p" data-automation-id="password" type="password"></div>' +
+          '<div class="field"><label for="ca-v">Verify New Password</label><input id="ca-v" data-automation-id="verifyPassword" type="password"></div>' +
+          '<div class="field"><input type="checkbox" id="ca-c" data-automation-id="createAccountCheckbox"><label for="ca-c" style="display:inline">I agree</label></div>' +
+          '<div style="position:relative;display:inline-block"><div data-automation-id="click_filter" role="button" tabindex="0" aria-label="Create Account" style="position:absolute;inset:0;z-index:2"></div>' +
+          '<button type="submit" data-automation-id="createAccountSubmitButton" tabindex="-2" aria-hidden="true">Create Account</button></div>' +
+          '<p><a href="#" data-automation-id="signInLink">Sign In</a></p></div></div>');
+        var cf = app.querySelector('[data-automation-id="click_filter"]'); if (cf) cf.addEventListener('click', doCreate);
+      }, 700);
+      return;
+    }
+    render('<div data-automation-id="createAccountContent"><h2>Create Account</h2>' +
+      '<div class="field"><label for="ca-e">Email Address</label><input id="ca-e" data-automation-id="email" type="text"></div>' +
+      '<div class="field"><label for="ca-p">Password</label><input id="ca-p" data-automation-id="password" type="password"></div>' +
+      '<div class="field"><label for="ca-v">Verify New Password</label><input id="ca-v" data-automation-id="verifyPassword" type="password"></div>' +
+      '<div class="field"><input type="checkbox" id="ca-c" data-automation-id="createAccountCheckbox"><label for="ca-c" style="display:inline">I understand the terms</label></div>' +
+      (cfg().captcha ? '<iframe src="https://www.google.com/recaptcha/api2/anchor?k=x" title="reCAPTCHA" width="300" height="80"></iframe>' : '') +
+      '<div data-automation-id="createAccountSubmitButton" role="button" tabindex="0" aria-label="Create Account">Create Account</div>' +
+      '<p><a href="#" data-automation-id="signInLink">Sign In</a></p></div>');
+  }
+  function verifyView() {
+    state.view = 'verify';
+    render('<h2>Thank you</h2><p>Please check your email to verify your account, then come back and sign in.</p>');
+  }
+  function afterAuth() { state.view = 'job'; jobView(); }
+
+  function wizardView(step) {
+    state.view = 'wizard'; state.step = step; uid = 0;
+    var body = '';
+    if (step === 0) {
+      body = prompt('source', 'How Did You Hear About Us?', ['LinkedIn', 'Indeed', 'Company Website', 'Job Board', 'Other'], { req: 1 }) +
+        radio('previousWorker', 'Have you previously worked for Acme Corp?', ['Yes', 'No'], { req: 1 }) + '<div class="prev"></div>' +
+        listbox('country', 'Country', ['Canada', 'United States'], { req: 1, value: 'Canada' }) +
+        text('legalNameSection_firstName', 'First Name', { req: 1 }) + text('legalNameSection_lastName', 'Last Name', { req: 1 }) +
+        text('addressSection_addressLine1', 'Address Line 1', { req: 1 }) + text('addressSection_addressLine2', 'Address Line 2') +
+        text('addressSection_city', 'City', { req: 1 }) +
+        listbox('addressSection_countryRegion', 'Province', ['Ontario', 'Quebec', 'British Columbia'], { req: 1 }) +
+        text('addressSection_postalCode', 'Postal Code', { req: 1 }) +
+        listbox('phone-device-type', 'Phone Device Type', ['Mobile', 'Home', 'Work'], { req: 1 }) +
+        listbox('country-phone-code', 'Country Phone Code', ['Canada (+1)', 'United States of America (+1)', 'United Kingdom (+44)'], { req: 1 }) +
+        text('phone-number', 'Phone Number', { req: 1, type: 'tel' });
+    } else if (step === 1) {
+      body = '<div data-automation-id="workExperienceSection"><h3>Work Experience</h3><div class="entries"></div><button type="button" data-automation-id="add-button" aria-label="Add Work Experience">Add</button></div>' +
+        '<div data-automation-id="educationSection"><h3>Education</h3><div class="entries"></div><button type="button" data-automation-id="add-button" aria-label="Add Education">Add</button></div>' +
+        file('Resume/CV') + text('linkedInQuestion', 'LinkedIn Profile');
+    } else if (step === 2) {
+      body = radio('q-auth', 'Are you legally authorized to work in Canada?', ['Yes', 'No'], { req: 1 }) +
+        text('q-salary', 'What are your salary expectations?', { req: 1 }) +
+        area('q-why', 'Why do you want to work at Acme?', { req: 1 }) +
+        listbox('q-python', 'How many years of experience do you have with Python?', ['0-2 years', '3-5 years', '6+ years'], { req: 1 });
+    } else if (step === 3) {
+      body = listbox('gender', 'Gender', ['Male', 'Female', 'I do not wish to answer'], { req: 1 }) +
+        checkbox('agreementCheckbox', 'I have read and agree to the terms and conditions', { req: 1 });
+    } else if (step === 4) {
+      body = radio('disability', 'Disability Status', ['Yes, I have a disability', 'No, I do not have a disability', 'I do not want to answer'], { req: 1 });
+    } else {
+      var summary = Object.keys(state.answers || {}).map(function (k) { return '<li>' + esc(k) + ': ' + esc(state.answers[k]) + '</li>'; }).join('');
+      body = '<ul>' + summary + '</ul>';
+    }
+    var last = step === STEPS.length - 1;
+    render('<div data-automation-id="applyFlowPage"><div data-automation-id="progressBar"><span data-automation-id="progressBarActiveStep">' + STEPS[step] + '</span></div><h2>' + STEPS[step] + '</h2>' +
+      '<div class="body">' + body + '</div>' +
+      '<div class="footer"><button type="button" data-automation-id="bottom-navigation-next-button">' + (last ? 'Submit' : 'Save and Continue') + '</button></div></div>');
+    if (step === 1) {
+      app.querySelector('[data-automation-id="educationSection"] .entries'); // lazily filled by Add buttons
+    }
+    if (cfg().extraPrefill && step === 2) {
+      // a control the approved package knows nothing about, already filled in by the site
+      var d = document.createElement('div');
+      d.className = 'field'; d.setAttribute('data-automation-id', 'formField-surprise');
+      d.innerHTML = '<label for="sx">Referral code</label><input id="sx" type="text" value="PRESET-123">';
+      app.querySelector('.body').appendChild(d);
+    }
+  }
+
+  function readStep() {
+    var out = state.answers || (state.answers = {});
+    app.querySelectorAll('[data-automation-id^="formField-"]').forEach(function (c) {
+      var lab = (c.querySelector('legend, label') || {}).textContent || '';
+      lab = lab.replace(/\*/g, '').trim();
+      var v = '';
+      var lb = c.querySelector('button[aria-haspopup="listbox"]');
+      if (lb) v = lb.textContent;
+      else if (c.querySelector('[data-automation-id="multiSelectContainer"]')) v = Array.prototype.map.call(c.querySelectorAll('[data-automation-id="selectedItem"]'), function (x) { return x.textContent; }).join(', ');
+      else if (c.querySelector('input[type=radio]')) { var r = c.querySelector('input[type=radio]:checked'); v = r ? r.value : ''; }
+      else if (c.querySelector('input[type=checkbox]')) v = c.querySelector('input[type=checkbox]').checked ? 'yes' : 'no';
+      else { var i = c.querySelector('input,textarea'); v = i ? i.value : ''; }
+      out[lab + '#' + Object.keys(out).length] = v;
+    });
+  }
+
+  function missing() {
+    var errs = [];
+    app.querySelectorAll('[data-required]').forEach(function (el) {
+      if (!el.getClientRects().length && el.type !== 'file') return;
+      var ok = true;
+      if (el.matches('button[aria-haspopup="listbox"]')) ok = el.textContent.trim() !== 'Select One';
+      else if (el.matches('[data-automation-id="multiSelectContainer"]')) ok = el.querySelectorAll('[data-automation-id="selectedItem"]').length > 0;
+      else if (el.matches('fieldset')) ok = !!el.querySelector('input:checked');
+      else if (el.type === 'checkbox') ok = el.checked;
+      else if (el.type === 'file') ok = !!el.parentElement.querySelector('[data-automation-id="file-upload-item"]');
+      else if (el.matches('[data-date-group]')) ok = Array.prototype.every.call(el.querySelectorAll('input'), function (i) { return i.value.trim() !== ''; });
+      else ok = el.value.trim() !== '';
+      if (!ok) errs.push('required field is empty');
+    });
+    return errs;
+  }
+
+  function next() {
+    var old = app.querySelector('[data-automation-id="errorBanner"]'); if (old) old.remove();
+    if (state.step === STEPS.length - 1) { // Submit
+      LS.setItem('wd:submitCount', String(Number(LS.getItem('wd:submitCount') || '0') + 1));
+      LS.setItem('wd:submitted', 'R-1001');
+      render('<div data-automation-id="applyFlowPage"><h2>Application Submitted</h2><p>Thank you for applying to Acme Corp.</p><p>Application Number: APP-7788</p></div>');
+      state.view = 'success';
+      return;
+    }
+    var errs = missing();
+    if (errs.length) {
+      var b = document.createElement('div'); b.setAttribute('data-automation-id', 'errorBanner'); b.setAttribute('role', 'alert');
+      b.textContent = 'Errors Found: ' + errs.length + ' - please correct the highlighted fields.';
+      app.querySelector('[data-automation-id="applyFlowPage"]').prepend(b);
+      return;
+    }
+    readStep();
+    wizardView(state.step + 1);
+  }
+
+  // ── wiring ──
+  var popup = null;
+  function closePopup() { if (popup) { popup.remove(); popup = null; } }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePopup(); });
+
+  function openList(anchor, options, onPick, itemAuto) {
+    closePopup();
+    var ul = document.createElement('ul'); ul.setAttribute('role', 'listbox');
+    options.forEach(function (o) {
+      var li = document.createElement('li'); li.setAttribute('role', 'option'); if (itemAuto) li.setAttribute('data-automation-id', itemAuto); li.textContent = o;
+      li.addEventListener('click', function () { onPick(o); closePopup(); });
+      ul.appendChild(li);
+    });
+    var r = anchor.getBoundingClientRect(); ul.style.top = (window.scrollY + r.bottom) + 'px'; ul.style.left = (window.scrollX + r.left) + 'px';
+    document.body.appendChild(ul); popup = ul;
+  }
+
+  function wire() {
+    app.querySelectorAll('input[type=radio]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var prev = app.querySelector('.prev');
+        if (prev && /previously worked/i.test((r.closest('fieldset').querySelector('legend') || {}).textContent || '')) {
+          prev.innerHTML = r.value === 'Yes' ? text('prevId', 'Previous Employee ID', { req: 1 }) : '';
+        }
+      });
+    });
+    app.querySelectorAll('[data-automation-id="add-button"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var sec = b.parentElement.closest('[data-automation-id]');
+        var isWork = sec.getAttribute('data-automation-id') === 'workExperienceSection';
+        var wrap = document.createElement('div'); wrap.innerHTML = isWork ? expEntry() : eduEntry();
+        sec.querySelector('.entries').appendChild(wrap.firstChild);
+        wire2(sec);
+      });
+    });
+    var f = app.querySelector('input[type=file]');
+    if (f) f.addEventListener('change', function () {
+      var box = f.parentElement.querySelector('.files'); box.innerHTML = '';
+      if (f.files[0]) box.innerHTML = '<div data-automation-id="file-upload-item">' + esc(f.files[0].name) + ' <button type="button" data-automation-id="delete-file">Delete</button></div>';
+      var del = box.querySelector('[data-automation-id="delete-file"]');
+      if (del) del.addEventListener('click', function () { box.innerHTML = ''; f.value = ''; });
+    });
+    var nb = app.querySelector('[data-automation-id="bottom-navigation-next-button"]');
+    if (nb) nb.addEventListener('click', next);
+    var ap = app.querySelector('[data-automation-id="adventureButton"]');
+    if (ap) ap.addEventListener('click', function (e) { e.preventDefault(); menuView(); });
+    var am = app.querySelector('[data-automation-id="applyManually"]');
+    if (am) am.addEventListener('click', function (e) { e.preventDefault(); if (LS.getItem('wd:session')) { state.answers = {}; wizardView(0); } else signinView(); });
+    var cl = app.querySelector('[data-automation-id="createAccountLink"]'); if (cl) cl.addEventListener('click', function (e) { e.preventDefault(); createView(); });
+    var sl = app.querySelector('[data-automation-id="signInLink"]'); if (sl) sl.addEventListener('click', function (e) { e.preventDefault(); signinView(); });
+    var si = app.querySelector('[data-automation-id="signInSubmitButton"]'); if (si) si.addEventListener('click', doSignIn);
+    var cs = app.querySelector('[data-automation-id="createAccountSubmitButton"]'); if (cs) cs.addEventListener('click', doCreate);
+    wire2(app);
+  }
+  function wire2(root) {
+    // current-job checkbox hides the end date
+    root.querySelectorAll('[data-automation-id="workExperience-' + expCounter + '"], .entry').forEach(function (en) {
+      var cb = en.querySelector('input[data-automation-id="currentlyWorkHere"]');
+      if (cb && !cb.__w) { cb.__w = 1; cb.addEventListener('change', function () { en.querySelector('.to').style.display = cb.checked ? 'none' : ''; }); }
+    });
+    root.querySelectorAll('button[aria-haspopup="listbox"]').forEach(function (b) {
+      if (b.__w) return; b.__w = 1;
+      b.addEventListener('click', function () { openList(b, JSON.parse(b.getAttribute('data-options')), function (o) { b.textContent = o; }); });
+    });
+    root.querySelectorAll('[data-automation-id="multiSelectContainer"]').forEach(function (c) {
+      if (c.__w) return; c.__w = 1;
+      var input = c.querySelector('input'); var all = JSON.parse(c.getAttribute('data-options'));
+      function show() {
+        var q = input.value.trim().toLowerCase();
+        openList(input, all.filter(function (o) { return !q || o.toLowerCase().indexOf(q) >= 0; }), function (o) {
+          var p = document.createElement('div'); p.setAttribute('data-automation-id', 'selectedItem'); p.textContent = o; c.querySelector('.pills').appendChild(p); input.value = '';
+        }, 'promptOption');
+      }
+      input.addEventListener('click', show);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); show(); } });
+    });
+  }
+
+  function val(auto) { var e = app.querySelector('[data-automation-id="' + auto + '"]'); return e ? e.value : ''; }
+  function strong(p) { return p.length >= 8 && /[A-Z]/.test(p) && /[a-z]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9]/.test(p); }
+  function doCreate() {
+    var email = val('email'), pw = val('password'), vp = val('verifyPassword');
+    if (!strong(pw)) return setError('Password does not meet the requirements.');
+    if (pw !== vp) return setError('Passwords do not match.');
+    var acc = accounts();
+    if (acc[email]) return setError('An account with this email address already exists.');
+    var verified = !cfg().requireVerify;
+    acc[email] = { password: pw, verified: verified }; set('wd:accounts', acc);
+    if (verified) { LS.setItem('wd:session', email); afterAuth(); } else verifyView();
+  }
+  function doSignIn() {
+    var email = val('email'), pw = val('password'); var a = accounts()[email];
+    if (!a || a.password !== pw) return setError('The email address or password you entered is incorrect. Please try again.');
+    if (!a.verified) return setError('Your account is not verified yet. Please verify your email address.');
+    LS.setItem('wd:session', email); afterAuth();
+  }
+
+  var path = location.pathname;
+  if (/\/verify$/.test(path)) {
+    var e = new URLSearchParams(location.search).get('e'); var acc = accounts();
+    if (acc[e]) { acc[e].verified = true; set('wd:accounts', acc); }
+    signinView('Your account has been verified. Sign in to continue.');
+  } else if (/\/userHome$/.test(path)) {
+    render('<h1>My Applications</h1>' + (LS.getItem('wd:submitted') ? '<div>Software Engineer R-1001 Submitted</div>' : '<div>No applications</div>'));
+  } else {
+    jobView();
+  }
+})();
+</script>
+</body>
+</html>

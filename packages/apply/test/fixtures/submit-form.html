@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Submit fixture application</title>
+<style>.visually-hidden{position:absolute;left:-9999px}</style></head>
+<body>
+<h1>Submit fixture engineer</h1>
+<form id="application-form" action="submit-confirmation.html" method="get">
+  <div><label for="first_name">First Name</label><input type="text" id="first_name"></div>
+  <div><label for="last_name">Last Name</label><input type="text" id="last_name"></div>
+  <div><label for="email">Email</label><input type="text" id="email"></div>
+  <div><label>Resume/CV</label><input type="file" id="resume" class="visually-hidden"></div>
+  <div><label for="question_1">LinkedIn Profile</label><input type="text" id="question_1"></div>
+  <button type="submit">Submit application</button>
+</form>
+<script>document.getElementById('application-form').addEventListener('submit', function () { window.name = 'SUBMIT_FIXTURE_CLICKED'; });</script>
+</body></html>

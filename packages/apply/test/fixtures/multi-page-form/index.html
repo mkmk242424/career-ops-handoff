@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TestCo — Application (multi-page-form)</title>
+<script>
+function go(n) {
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  document.getElementById('page' + n).style.display = 'block';
+}
+window.addEventListener('DOMContentLoaded', () => go(1));
+</script></head>
+<body>
+<h1>TestCo — Apply: QA Engineer (multi-page)</h1>
+<form id="app" action="#" method="post">
+  <div class="page" id="page1">
+    <h2>Page 1 — Contact</h2>
+    <label for="fname">First name</label><input id="fname" name="first_name" type="text">
+    <label for="email">Email</label><input id="email" name="email" type="email" required>
+    <button type="button" id="next1" onclick="go(2)">Next</button>
+  </div>
+  <div class="page" id="page2" style="display:none">
+    <h2>Page 2 — Background</h2>
+    <label for="phone">Phone</label><input id="phone" name="phone" type="tel">
+    <label for="loc">Location (city)</label><input id="loc" name="city" type="text">
+    <button type="button" id="back2" onclick="go(1)">Back</button>
+    <button type="button" id="next2" onclick="go(3)">Next</button>
+  </div>
+  <div class="page" id="page3" style="display:none">
+    <h2>Review</h2>
+    <p>Review your answers, then submit.</p>
+    <button type="button" id="back3" onclick="go(2)">Back</button>
+    <button type="submit">Submit Application</button>
+  </div>
+</form>
+</body>
+</html>

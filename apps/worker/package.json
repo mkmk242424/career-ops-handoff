@@ -1,0 +1,18 @@
+{
+  "name": "@career-ops/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@career-ops/apply": "*",
+    "@career-ops/core": "*",
+    "@career-ops/db": "*",
+    "@career-ops/llm": "*",
+    "@career-ops/sources": "*",
+    "@types/nodemailer": "^8.0.2",
+    "drizzle-orm": "^0.44.0",
+    "imapflow": "^2.2.10",
+    "nodemailer": "^7.0.13",
+    "playwright": "*"
+  }
+}

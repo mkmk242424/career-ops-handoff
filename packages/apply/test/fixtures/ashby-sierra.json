@@ -1,0 +1,631 @@
+{
+ "id": "8152eaf6-012b-4154-95e2-7d6c52faba93",
+ "title": "Enterprise Sales Engineer",
+ "applicationForm": {
+  "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57",
+  "sections": [
+   {
+    "title": null,
+    "descriptionHtml": null,
+    "fieldEntries": [
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_9e1c0df8-3809-4750-b8cb-7f1ec8a9c2d0",
+      "field": {
+       "id": "df62ed11-3c92-4072-931f-f95820361399",
+       "path": "9e1c0df8-3809-4750-b8cb-7f1ec8a9c2d0",
+       "humanReadablePath": "",
+       "title": "Legal First Name",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_c49a6467-e8fc-4b18-b212-ee7cd153568b",
+      "field": {
+       "id": "c8884d76-9e19-4ab3-a5b9-29e516d68611",
+       "path": "c49a6467-e8fc-4b18-b212-ee7cd153568b",
+       "humanReadablePath": "",
+       "title": "Legal Last Name",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57__systemfield_name",
+      "field": {
+       "id": "3105808b-3655-4cd9-853c-6775f2bf71cd",
+       "path": "_systemfield_name",
+       "humanReadablePath": "Name",
+       "title": "Preferred First & Last Name",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57__systemfield_email",
+      "field": {
+       "id": "4be8d94c-35a9-4b71-96ec-60e85360d9c7",
+       "path": "_systemfield_email",
+       "humanReadablePath": "Email",
+       "title": "Email",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Email",
+       "__autoSerializationID": "EmailField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_8f9478f0-8cd2-48a6-943c-d2fd947c1b0c",
+      "field": {
+       "id": "8f9478f0-8cd2-48a6-943c-d2fd947c1b0c",
+       "path": "8f9478f0-8cd2-48a6-943c-d2fd947c1b0c",
+       "humanReadablePath": "",
+       "title": "Phone",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Phone",
+       "__autoSerializationID": "PhoneField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57__systemfield_location",
+      "field": {
+       "id": "8bb88163-944c-463d-a04f-0d26cd9d038f",
+       "path": "_systemfield_location",
+       "humanReadablePath": "Location",
+       "title": "Location",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Location",
+       "locationTypes": [
+        "Country",
+        "Region",
+        "City"
+       ],
+       "__autoSerializationID": "LocationField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_faf2ba69-2c39-4a7b-89da-5bb8dcc283c2",
+      "field": {
+       "id": "faf2ba69-2c39-4a7b-89da-5bb8dcc283c2",
+       "path": "faf2ba69-2c39-4a7b-89da-5bb8dcc283c2",
+       "humanReadablePath": "",
+       "title": "LinkedIn",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57__systemfield_resume",
+      "field": {
+       "id": "68d7cc4c-963e-4022-8a80-fb17d8bbf1a9",
+       "path": "_systemfield_resume",
+       "humanReadablePath": "Resume",
+       "title": "Resume",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "File",
+       "__autoSerializationID": "FileField"
+      },
+      "isRequired": false,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_2efc4711-984b-44fd-941d-ba4ec95b3dd7",
+      "field": {
+       "id": "2efc4711-984b-44fd-941d-ba4ec95b3dd7",
+       "path": "2efc4711-984b-44fd-941d-ba4ec95b3dd7",
+       "humanReadablePath": "",
+       "title": "What's your favorite junk food?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": false,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_6ac9d496-64c9-485f-b4d7-8757bec4d606",
+      "field": {
+       "id": "6ac9d496-64c9-485f-b4d7-8757bec4d606",
+       "path": "6ac9d496-64c9-485f-b4d7-8757bec4d606",
+       "humanReadablePath": "",
+       "title": "Are you legally authorized to work in the United States?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "ValueSelect",
+       "selectableValues": [
+        {
+         "label": "Yes",
+         "value": "Yes"
+        },
+        {
+         "label": "No",
+         "value": "No",
+         "isArchived": false
+        }
+       ],
+       "__autoSerializationID": "ValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_541ac3cb-e970-4d84-97c6-a043e64bedd6",
+      "field": {
+       "id": "541ac3cb-e970-4d84-97c6-a043e64bedd6",
+       "path": "541ac3cb-e970-4d84-97c6-a043e64bedd6",
+       "humanReadablePath": "",
+       "title": "Will you now or in the future require visa sponsorship to work in the United States?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "ValueSelect",
+       "selectableValues": [
+        {
+         "label": "Yes",
+         "value": "Yes"
+        },
+        {
+         "label": "No",
+         "value": "No"
+        }
+       ],
+       "__autoSerializationID": "ValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_cc408950-f54f-4ae1-a167-7eb707f68fbe",
+      "field": {
+       "id": "790cfedf-2001-4a04-b16e-abf8efdf2bdd",
+       "path": "cc408950-f54f-4ae1-a167-7eb707f68fbe",
+       "humanReadablePath": "",
+       "title": "Do you have a preference in Industry (Consumer Business Services, Financial Services, Healthcare, Media, Retail, Telecommunications, Technology, Travel, Transportation & Hospitality, or Public Sector)? Share your preference and any relevant industry experience below — we'll do our best to match it, though team placement is based on multiple factors including your skills and experience alongside organizational needs and role availability.",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "LongText",
+       "__autoSerializationID": "LongTextField"
+      },
+      "isRequired": false,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_8424ed4e-1d18-4ffd-a6ac-5379df3fcaa3",
+      "field": {
+       "id": "8424ed4e-1d18-4ffd-a6ac-5379df3fcaa3",
+       "path": "8424ed4e-1d18-4ffd-a6ac-5379df3fcaa3",
+       "humanReadablePath": "",
+       "title": "We use Metaview, an AI notetaking tool, to streamline interviews by recording and summarizing discussions, enabling interviewers to be fully present without manual notetaking. With your approval, it silently records notes during interviews. Can Metaview transcribe all your interviews?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "ValueSelect",
+       "selectableValues": [
+        {
+         "label": "Yes",
+         "value": "Yes"
+        },
+        {
+         "label": "No",
+         "value": "No"
+        }
+       ],
+       "__autoSerializationID": "ValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_25121da9-3708-405f-9ece-9114464b2401",
+      "field": {
+       "id": "25121da9-3708-405f-9ece-9114464b2401",
+       "path": "25121da9-3708-405f-9ece-9114464b2401",
+       "humanReadablePath": "",
+       "title": "How did you hear about this opportunity?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "ValueSelect",
+       "selectableValues": [
+        {
+         "label": "Blog or news article",
+         "value": "Blog or news article"
+        },
+        {
+         "label": "Company website",
+         "value": "Company website"
+        },
+        {
+         "label": "Current employee",
+         "value": "Current employee"
+        },
+        {
+         "label": "Event",
+         "value": "Event"
+        },
+        {
+         "label": "LinkedIn",
+         "value": "LinkedIn"
+        },
+        {
+         "label": "Other",
+         "value": "Other"
+        },
+        {
+         "label": "Podcast",
+         "value": "Podcast"
+        },
+        {
+         "label": "Search engine",
+         "value": "Search engine"
+        }
+       ],
+       "__autoSerializationID": "ValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "6ab51cb5-73cc-4387-956c-86bcde03ac57_a2f048a3-6410-45f0-97ce-8c5b4d94eb9b",
+      "field": {
+       "id": "a2f048a3-6410-45f0-97ce-8c5b4d94eb9b",
+       "path": "a2f048a3-6410-45f0-97ce-8c5b4d94eb9b",
+       "humanReadablePath": "",
+       "title": "Anything else? (Optional)",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "LongText",
+       "__autoSerializationID": "LongTextField"
+      },
+      "isRequired": false,
+      "descriptionHtml": "<p>Is there anything else we should know about your candidacy or interest in Sierra?</p>"
+     }
+    ]
+   }
+  ]
+ },
+ "surveyForms": [
+  {
+   "id": "fc69262e-b1a4-4f45-854e-614905045ca0",
+   "sections": [
+    {
+     "title": "Diversity Survey",
+     "fieldEntries": [
+      {
+       "id": "fc69262e-b1a4-4f45-854e-614905045ca0_cf0f1bc7-7ce6-4eb3-aebc-b6562141cb68",
+       "field": {
+        "id": "dc7d62eb-1b09-4b9a-bfa9-dc75b101ee2c",
+        "path": "cf0f1bc7-7ce6-4eb3-aebc-b6562141cb68",
+        "humanReadablePath": "What is your current age?",
+        "title": "What is your current age?",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "ValueSelect",
+        "selectableValues": [
+         {
+          "label": "Under 30",
+          "value": "age_under_30"
+         },
+         {
+          "label": "30-39",
+          "value": "age_30_to_39"
+         },
+         {
+          "label": "40-49",
+          "value": "age_40_to_49"
+         },
+         {
+          "label": "50-59",
+          "value": "age_50_to_59"
+         },
+         {
+          "label": "60 or older",
+          "value": "age_60_or_older"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "ValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      },
+      {
+       "id": "fc69262e-b1a4-4f45-854e-614905045ca0_8d7dcc65-3a0b-476a-b679-574b869780bb",
+       "field": {
+        "id": "7693d711-32bc-4e9f-90e9-ac143748fdfd",
+        "path": "8d7dcc65-3a0b-476a-b679-574b869780bb",
+        "humanReadablePath": "What is your gender identity?",
+        "title": "What is your gender identity?",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "ValueSelect",
+        "selectableValues": [
+         {
+          "label": "Man",
+          "value": "man"
+         },
+         {
+          "label": "Woman",
+          "value": "woman"
+         },
+         {
+          "label": "Non-Binary",
+          "value": "non_binary"
+         },
+         {
+          "label": "Another Gender Identity",
+          "value": "another_identity"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "ValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      },
+      {
+       "id": "fc69262e-b1a4-4f45-854e-614905045ca0_0a90dc7e-908c-449f-9151-95612d844b10",
+       "field": {
+        "id": "c7f27aff-a5e2-40c2-8b0e-71e0f6bb4aa3",
+        "path": "0a90dc7e-908c-449f-9151-95612d844b10",
+        "humanReadablePath": "Do you identify as transgender?",
+        "title": "Do you identify as transgender?",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "ValueSelect",
+        "selectableValues": [
+         {
+          "label": "Yes",
+          "value": "yes"
+         },
+         {
+          "label": "No",
+          "value": "no"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "ValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      },
+      {
+       "id": "fc69262e-b1a4-4f45-854e-614905045ca0_a63b6f87-d090-40f0-a462-bf5bb03f5e45",
+       "field": {
+        "id": "c0128891-a68f-4baa-9056-adde7322f606",
+        "path": "a63b6f87-d090-40f0-a462-bf5bb03f5e45",
+        "humanReadablePath": "How do you identify your sexual orientation? Please select all that apply.",
+        "title": "How do you identify your sexual orientation? Please select all that apply.",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "MultiValueSelect",
+        "selectableValues": [
+         {
+          "label": "Bisexual",
+          "value": "bisexual"
+         },
+         {
+          "label": "Lesbian",
+          "value": "lesbian"
+         },
+         {
+          "label": "Gay",
+          "value": "gay"
+         },
+         {
+          "label": "Queer",
+          "value": "queer"
+         },
+         {
+          "label": "Heterosexual / straight",
+          "value": "heterosexual"
+         },
+         {
+          "label": "Other",
+          "value": "other"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "MultiValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      },
+      {
+       "id": "fc69262e-b1a4-4f45-854e-614905045ca0_1e21d43f-548e-481a-aa5f-f048c73f3de3",
+       "field": {
+        "id": "f039e57c-b846-4210-920f-77bd82cf93cb",
+        "path": "1e21d43f-548e-481a-aa5f-f048c73f3de3",
+        "humanReadablePath": "Which ethnicity(ies) do you identify with? Please select all that apply.",
+        "title": "Which ethnicity(ies) do you identify with? Please select all that apply.",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "MultiValueSelect",
+        "selectableValues": [
+         {
+          "label": "Asian or Asian American",
+          "value": "asian"
+         },
+         {
+          "label": "Black or African American",
+          "value": "black"
+         },
+         {
+          "label": "Hispanic or Latine",
+          "value": "hispanic"
+         },
+         {
+          "label": "Indigenous or Native American",
+          "value": "indigenous"
+         },
+         {
+          "label": "Native Hawaiian or Other Pacific Islander",
+          "value": "pacific_islander"
+         },
+         {
+          "label": "White",
+          "value": "white"
+         },
+         {
+          "label": "Other",
+          "value": "other"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "MultiValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      },
+      {
+       "id": "fc69262e-b1a4-4f45-854e-614905045ca0_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7",
+       "field": {
+        "id": "52187024-0a28-4fa7-845f-6e7ebb9666cb",
+        "path": "a76e67f9-eeb8-4d06-a9a5-b1596a9726e7",
+        "humanReadablePath": "Which of the following communities do you belong to? Please select all that apply.",
+        "title": "Which of the following communities do you belong to? Please select all that apply.",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "MultiValueSelect",
+        "selectableValues": [
+         {
+          "label": "Person with disability",
+          "value": "disability"
+         },
+         {
+          "label": "Neurodiverse",
+          "value": "neurodiverse"
+         },
+         {
+          "label": "Veteran",
+          "value": "veteran"
+         },
+         {
+          "label": "Parent",
+          "value": "parent"
+         },
+         {
+          "label": "Refugee or immigrant",
+          "value": "refugee_or_immigrant"
+         },
+         {
+          "label": "None of the above",
+          "value": "none"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "MultiValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head><title>AI Engineer - Acme - ZipRecruiter</title></head>
+  <body>
+    <main>
+      <h1>AI Engineer</h1>
+      <div class="company">Acme</div>
+      <button id="apply" type="button">1-Click Apply</button>
+      <div id="done" hidden>Application submitted! Acme will review it.</div>
+      <p>Build LLM features for our customers.</p>
+    </main>
+    <script>
+      window.clicks = 0;
+      document.getElementById('apply').addEventListener('click', () => {
+        window.clicks++;
+        document.getElementById('apply').remove();
+        document.getElementById('done').hidden = false;
+      });
+    </script>
+  </body>
+</html>

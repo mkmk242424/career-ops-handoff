@@ -1,0 +1,908 @@
+{
+ "id": "b45f4511-fae8-4ea1-ae88-f17d26f13acb",
+ "title": "Sales Enablement Manager (Remote)",
+ "applicationForm": {
+  "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1",
+  "sections": [
+   {
+    "title": "Personal details",
+    "descriptionHtml": null,
+    "fieldEntries": [
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1__systemfield_name",
+      "field": {
+       "id": "98c84cfa-b795-41c8-b6a2-d1a44997b5bc",
+       "path": "_systemfield_name",
+       "humanReadablePath": "Name",
+       "title": "First and last name",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1__systemfield_email",
+      "field": {
+       "id": "9f028d69-6bf6-4b1e-9493-c9ec8b8e75ad",
+       "path": "_systemfield_email",
+       "humanReadablePath": "Email",
+       "title": "Email",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Email",
+       "__autoSerializationID": "EmailField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1__systemfield_resume",
+      "field": {
+       "id": "845abfe3-5489-4813-8f4c-7b3586f204e9",
+       "path": "_systemfield_resume",
+       "humanReadablePath": "Resume",
+       "title": "Resume",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "File",
+       "__autoSerializationID": "FileField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_36dbfaf4-252f-42f8-b2a7-773fe132e9ed",
+      "field": {
+       "id": "36dbfaf4-252f-42f8-b2a7-773fe132e9ed",
+       "path": "36dbfaf4-252f-42f8-b2a7-773fe132e9ed",
+       "humanReadablePath": "",
+       "title": "Linkedin (link)",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": false,
+      "descriptionHtml": null
+     }
+    ]
+   },
+   {
+    "title": "Work contract",
+    "descriptionHtml": null,
+    "fieldEntries": [
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_9e4e72a9-d85e-456d-98ad-dbc742ae5832",
+      "field": {
+       "id": "9e4e72a9-d85e-456d-98ad-dbc742ae5832",
+       "path": "9e4e72a9-d85e-456d-98ad-dbc742ae5832",
+       "humanReadablePath": "",
+       "title": "Tick all options relevant for the role that apply to you regarding the main location of your work contract:",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "MultiValueSelect",
+       "selectableValues": [
+        {
+         "label": "I can be based in the UK and do not need visa support",
+         "value": "I can be based in the UK and do not need visa support"
+        },
+        {
+         "label": "I want to be based in the UK but will need visa support",
+         "value": "I want to be based in the UK but will need visa support"
+        },
+        {
+         "label": "I can be based in Germany and do not need visa support",
+         "value": "I can be based in Germany and do not need visa support"
+        },
+        {
+         "label": "I want to be based in Germany but will need visa support",
+         "value": "I want to be based in Germany but will need visa support"
+        },
+        {
+         "label": "I can be based in a European country other than Germany or the UK where I do not need visa support",
+         "value": "I can be based in a European country other than Germany or the UK where I do not need visa support"
+        },
+        {
+         "label": "I want to be based in a European country other than Germany or the UK where I will need visa support (non EU citizen)",
+         "value": "I want to be based in a European country other than Germany or the UK where I will need visa support (non EU citizen)"
+        },
+        {
+         "label": "I will be based in the US and do not need visa support",
+         "value": "I will be based in the US and do not need visa support",
+         "isArchived": false
+        },
+        {
+         "label": "I will be based in the US and need visa support",
+         "value": "I will be based in the US and need visa support",
+         "isArchived": false
+        }
+       ],
+       "__autoSerializationID": "MultiValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": "<p>Check if the job posting has any geographical requirements. </p>"
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1__systemfield_location",
+      "field": {
+       "id": "2989597a-262a-4f4d-bdb8-919f96bbbf64",
+       "path": "_systemfield_location",
+       "humanReadablePath": "Location",
+       "title": "What would be your preferred main location for your contract?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Location",
+       "locationTypes": [
+        "Country",
+        "Region"
+       ],
+       "__autoSerializationID": "LocationField"
+      },
+      "isRequired": true,
+      "descriptionHtml": "<p>We can sponsor visas for Germany for most roles. For any other country, you need to have existing rights to work. For the US East Coast, we only support contracts in <strong>New York, New Jersey, Virginia, Florida, Massachusetts</strong>. For Europe, we are not able to support contracts for countries under sanction, Italy, Sweden, France, and a few other countries. </p>"
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_b819dcbf-5d98-46d3-a2f4-6820d2d0ba98",
+      "field": {
+       "id": "b819dcbf-5d98-46d3-a2f4-6820d2d0ba98",
+       "path": "b819dcbf-5d98-46d3-a2f4-6820d2d0ba98",
+       "humanReadablePath": "",
+       "title": "What is your expected yearly salary for the role?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": false,
+      "descriptionHtml": "<p>We're assuming this answer to be the gross yearly base salary for a full time permanent contract. If your role includes a variable, please detail. <br />Example: <em>€100K base + €100K variable</em></p>"
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_5e0581a5-56b3-4b4b-ab16-071c2b042198",
+      "field": {
+       "id": "e07f8f43-f1ac-406b-aa21-f966339b7435",
+       "path": "5e0581a5-56b3-4b4b-ab16-071c2b042198",
+       "humanReadablePath": "",
+       "title": "Notice period / availability details",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "String",
+       "__autoSerializationID": "StringField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     }
+    ]
+   },
+   {
+    "title": "Motivation",
+    "descriptionHtml": null,
+    "fieldEntries": [
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_d28da355-bf24-4973-a470-5d7ebc44467b",
+      "field": {
+       "id": "d28da355-bf24-4973-a470-5d7ebc44467b",
+       "path": "d28da355-bf24-4973-a470-5d7ebc44467b",
+       "humanReadablePath": "",
+       "title": "What about n8n or the role caught your attention and made you apply?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "LongText",
+       "__autoSerializationID": "LongTextField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_39d402f5-7ada-4220-b8b2-cfd2b9ee5ae5",
+      "field": {
+       "id": "8f05fe09-a310-479e-b1de-2e90d657a8ef",
+       "path": "39d402f5-7ada-4220-b8b2-cfd2b9ee5ae5",
+       "humanReadablePath": "",
+       "title": "What knowledge/experience do you have with n8n?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "MultiValueSelect",
+       "selectableValues": [
+        {
+         "label": "I'm discovering automation tools",
+         "value": "I'm discovering automation tools"
+        },
+        {
+         "label": "I've used other automation tools in current or previous roles",
+         "value": "I've used other automation tools in current or previous roles",
+         "isArchived": false
+        },
+        {
+         "label": "I’m a new user of n8n",
+         "value": "I’m a new user of n8n",
+         "isArchived": false
+        },
+        {
+         "label": "I’ve built n8n automations for my professional projects",
+         "value": "I’ve built n8n automations for my professional projects",
+         "isArchived": false
+        },
+        {
+         "label": "I use n8n for automations in my personal projects",
+         "value": "I use n8n for automations in my personal projects",
+         "isArchived": false
+        },
+        {
+         "label": "I have built a community node in n8n",
+         "value": "I have built a community node in n8n",
+         "isArchived": false
+        },
+        {
+         "label": "I have used a verified community node in n8n",
+         "value": "I have used a verified community node in n8n",
+         "isArchived": false
+        },
+        {
+         "label": "I have built an n8n workflow with human in the loop step",
+         "value": "I have built an n8n workflow with human in the loop step",
+         "isArchived": false
+        },
+        {
+         "label": "I have created agentic workflows with n8n",
+         "value": "I have created agentic workflows with n8n",
+         "isArchived": false
+        }
+       ],
+       "__autoSerializationID": "MultiValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_c2cefbc7-9d63-4f9b-99cd-bf4799ab7719",
+      "field": {
+       "id": "d23847c4-7292-4e77-8185-acd4f792d70d",
+       "path": "c2cefbc7-9d63-4f9b-99cd-bf4799ab7719",
+       "humanReadablePath": "",
+       "title": "If you've used n8n, drop us a screenshot of your favorite workflow:",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "File",
+       "__autoSerializationID": "FileField"
+      },
+      "isRequired": false,
+      "descriptionHtml": null
+     }
+    ]
+   },
+   {
+    "title": "Background",
+    "descriptionHtml": null,
+    "fieldEntries": [
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_15fc8033-b6e3-449c-b34c-241b7a3c2e00",
+      "field": {
+       "id": "15fc8033-b6e3-449c-b34c-241b7a3c2e00",
+       "path": "15fc8033-b6e3-449c-b34c-241b7a3c2e00",
+       "humanReadablePath": "",
+       "title": "Have you worked in a Product-Led Growth (PLG) SaaS company before?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "Boolean",
+       "__autoSerializationID": "BooleanField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_92e96c19-c0ae-4ac0-aaad-891b2b2f96ad",
+      "field": {
+       "id": "c6361a3a-bfb1-4b78-bfad-c8073a67db43",
+       "path": "92e96c19-c0ae-4ac0-aaad-891b2b2f96ad",
+       "humanReadablePath": "",
+       "title": "Which of your past companies operated most like PLG?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "LongText",
+       "__autoSerializationID": "LongTextField"
+      },
+      "isRequired": true,
+      "descriptionHtml": "<p><em>Please share the name of the company and a brief explanation </em></p>"
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_0df5e5ab-c7c6-4380-90a8-6100cc0d1207",
+      "field": {
+       "id": "0df5e5ab-c7c6-4380-90a8-6100cc0d1207",
+       "path": "0df5e5ab-c7c6-4380-90a8-6100cc0d1207",
+       "humanReadablePath": "",
+       "title": "How many years of experience do you have in Sales Enablement?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "ValueSelect",
+       "selectableValues": [
+        {
+         "label": "Less than 2 years",
+         "value": "Less than 2 years"
+        },
+        {
+         "label": "2–4 years",
+         "value": "2–4 years"
+        },
+        {
+         "label": "4–6 years",
+         "value": "4–6 years"
+        },
+        {
+         "label": "6-8 years",
+         "value": "6-8 years"
+        },
+        {
+         "label": "Over 8 years",
+         "value": "Over 8 years"
+        },
+        {
+         "label": "None",
+         "value": "None",
+         "isArchived": false
+        }
+       ],
+       "__autoSerializationID": "ValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_4eba0cfe-fa9a-4e0d-8c7c-fc5b34c3f8f6",
+      "field": {
+       "id": "0df5e5ab-c7c6-4380-90a8-6100cc0d1207",
+       "path": "4eba0cfe-fa9a-4e0d-8c7c-fc5b34c3f8f6",
+       "humanReadablePath": "",
+       "title": "What was the typical deal size (ACV) of the sales teams you have enabled?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "ValueSelect",
+       "selectableValues": [
+        {
+         "label": "Less than €50k",
+         "value": "Less than €50k"
+        },
+        {
+         "label": "€50k–€100k",
+         "value": "€50k–€100k"
+        },
+        {
+         "label": "€250k–€500k",
+         "value": "€250k–€500k"
+        },
+        {
+         "label": "€500k–€1M",
+         "value": "€500k–€1M"
+        },
+        {
+         "label": "More than €1M",
+         "value": "More than €1M"
+        },
+        {
+         "label": "None",
+         "value": "None",
+         "isArchived": false
+        }
+       ],
+       "__autoSerializationID": "ValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_4838b8ef-edd3-4812-b005-d48b178167c7",
+      "field": {
+       "id": "0df5e5ab-c7c6-4380-90a8-6100cc0d1207",
+       "path": "4838b8ef-edd3-4812-b005-d48b178167c7",
+       "humanReadablePath": "",
+       "title": "Which of these best describes your experience enabling sales teams that sell to technical buyers (e.g. CTOs, engineering leaders, developers)?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "ValueSelect",
+       "selectableValues": [
+        {
+         "label": "I regularly built and delivered enablement specifically for sellers engaging technical buyers",
+         "value": "I regularly built and delivered enablement specifically for sellers engaging technical buyers"
+        },
+        {
+         "label": "I have supported enablement for technical buyer conversations, but it was not a major focus of my role",
+         "value": "I have supported enablement for technical buyer conversations, but it was not a major focus of my role"
+        },
+        {
+         "label": "I have enabled B2B sales teams, but primarily selling to non-technical buyers",
+         "value": "I have enabled B2B sales teams, but primarily selling to non-technical buyers"
+        },
+        {
+         "label": "I have limited or no experience enabling sales to technical buyers",
+         "value": "I have limited or no experience enabling sales to technical buyers"
+        }
+       ],
+       "__autoSerializationID": "ValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_14cd311b-d417-4668-8de5-dfcbc55fc49c",
+      "field": {
+       "id": "14cd311b-d417-4668-8de5-dfcbc55fc49c",
+       "path": "14cd311b-d417-4668-8de5-dfcbc55fc49c",
+       "humanReadablePath": "",
+       "title": "Which best describes your experience enabling sales teams for open-source or community-led products?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "ValueSelect",
+       "selectableValues": [
+        {
+         "label": "I have built enablement for sales teams converting open-source/community adoption into mid-market or enterprise revenue.",
+         "value": "I have built enablement for sales teams converting open-source/community adoption into mid-market or enterprise revenue."
+        },
+        {
+         "label": "I have enabled sales teams at an open-source or community-led software company, but conversion from community/product adoption was not a major focus of my role.",
+         "value": "I have enabled sales teams at an open-source or community-led software company, but conversion from community/product adoption was not a major focus of my role."
+        },
+        {
+         "label": "I have enabled a PLG/self-serve sales motion with similar user-led adoption, but not for an open-source product.",
+         "value": "I have enabled a PLG/self-serve sales motion with similar user-led adoption, but not for an open-source product."
+        },
+        {
+         "label": "I have worked with open-source products or communities, but not in a sales enablement capacity.",
+         "value": "I have worked with open-source products or communities, but not in a sales enablement capacity.",
+         "isArchived": false
+        },
+        {
+         "label": "I have limited or no experience with open-source or community-led products.",
+         "value": "I have limited or no experience with open-source or community-led products.",
+         "isArchived": false
+        }
+       ],
+       "__autoSerializationID": "ValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_68a2808b-bdee-4aee-ab37-71199f815afc",
+      "field": {
+       "id": "de0bd293-587d-4ad5-9d31-66bedffcb0c3",
+       "path": "68a2808b-bdee-4aee-ab37-71199f815afc",
+       "humanReadablePath": "",
+       "title": "Which of these have you personally built or owned?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "MultiValueSelect",
+       "selectableValues": [
+        {
+         "label": "I haven't yet directly owned the creation of sales enablement materials",
+         "value": "I haven't yet directly owned the creation of sales enablement materials"
+        },
+        {
+         "label": "New-hire GTM onboarding",
+         "value": "New-hire GTM onboarding",
+         "isArchived": false
+        },
+        {
+         "label": "Sales certifications (e.g. discovery, demo, technical proficiency)",
+         "value": "Sales certifications (e.g. discovery, demo, technical proficiency)",
+         "isArchived": false
+        },
+        {
+         "label": "Role-specific sales training programs",
+         "value": "Role-specific sales training programs",
+         "isArchived": false
+        },
+        {
+         "label": "Product launch/readiness enablement",
+         "value": "Product launch/readiness enablement",
+         "isArchived": false
+        },
+        {
+         "label": "SKO live trainings or large-scale enablement events",
+         "value": "SKO live trainings or large-scale enablement events",
+         "isArchived": false
+        },
+        {
+         "label": "Competency frameworks or scorecards",
+         "value": "Competency frameworks or scorecards",
+         "isArchived": false
+        },
+        {
+         "label": "Call-based coaching programs",
+         "value": "Call-based coaching programs",
+         "isArchived": false
+        }
+       ],
+       "__autoSerializationID": "MultiValueSelectField"
+      },
+      "isRequired": true,
+      "descriptionHtml": null
+     },
+     {
+      "id": "d698e7dc-9c59-46f0-b3cb-4fd860903cb1_c2bcd47d-061c-41c5-bad9-97b55846a016",
+      "field": {
+       "id": "c2bcd47d-061c-41c5-bad9-97b55846a016",
+       "path": "c2bcd47d-061c-41c5-bad9-97b55846a016",
+       "humanReadablePath": "",
+       "title": "Tell us about one sales enablement or onboarding program you personally built and launched in the past 2 years. What problem were you solving, what did you personally own, and what measurable impact did it have on ramp time, sales productivity, pipeline, win rate, or another revenue outcome?",
+       "isNullable": false,
+       "isPrivate": false,
+       "isDeactivated": false,
+       "isMany": false,
+       "metadata": {},
+       "type": "LongText",
+       "__autoSerializationID": "LongTextField"
+      },
+      "isRequired": false,
+      "descriptionHtml": null
+     }
+    ]
+   }
+  ]
+ },
+ "surveyForms": [
+  {
+   "id": "69733bb8-ec24-4d68-a7ef-bddbc925fd93",
+   "sections": [
+    {
+     "title": "Diversity Survey",
+     "fieldEntries": [
+      {
+       "id": "69733bb8-ec24-4d68-a7ef-bddbc925fd93_cf0f1bc7-7ce6-4eb3-aebc-b6562141cb68",
+       "field": {
+        "id": "4fd9b134-6658-4063-8886-90bb63a8eaa0",
+        "path": "cf0f1bc7-7ce6-4eb3-aebc-b6562141cb68",
+        "humanReadablePath": "What is your current age?",
+        "title": "What is your current age?",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "ValueSelect",
+        "selectableValues": [
+         {
+          "label": "Under 30",
+          "value": "age_under_30"
+         },
+         {
+          "label": "30-39",
+          "value": "age_30_to_39"
+         },
+         {
+          "label": "40-49",
+          "value": "age_40_to_49"
+         },
+         {
+          "label": "50-59",
+          "value": "age_50_to_59"
+         },
+         {
+          "label": "60 or older",
+          "value": "age_60_or_older"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "ValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      },
+      {
+       "id": "69733bb8-ec24-4d68-a7ef-bddbc925fd93_8d7dcc65-3a0b-476a-b679-574b869780bb",
+       "field": {
+        "id": "c7c82c46-cf7f-4d38-8993-eb40f89382d4",
+        "path": "8d7dcc65-3a0b-476a-b679-574b869780bb",
+        "humanReadablePath": "What is your gender identity?",
+        "title": "What is your gender identity?",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "ValueSelect",
+        "selectableValues": [
+         {
+          "label": "Man",
+          "value": "man"
+         },
+         {
+          "label": "Woman",
+          "value": "woman"
+         },
+         {
+          "label": "Non-Binary",
+          "value": "non_binary"
+         },
+         {
+          "label": "Another Gender Identity",
+          "value": "another_identity"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "ValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      },
+      {
+       "id": "69733bb8-ec24-4d68-a7ef-bddbc925fd93_0a90dc7e-908c-449f-9151-95612d844b10",
+       "field": {
+        "id": "7f36ad0b-de0e-4294-909a-e9455ad6b52d",
+        "path": "0a90dc7e-908c-449f-9151-95612d844b10",
+        "humanReadablePath": "Do you identify as transgender?",
+        "title": "Do you identify as transgender?",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "ValueSelect",
+        "selectableValues": [
+         {
+          "label": "Yes",
+          "value": "yes"
+         },
+         {
+          "label": "No",
+          "value": "no"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "ValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      },
+      {
+       "id": "69733bb8-ec24-4d68-a7ef-bddbc925fd93_a63b6f87-d090-40f0-a462-bf5bb03f5e45",
+       "field": {
+        "id": "9f1ed601-fa69-43e9-9041-c4e92c0ecc83",
+        "path": "a63b6f87-d090-40f0-a462-bf5bb03f5e45",
+        "humanReadablePath": "How do you identify your sexual orientation? Please select all that apply.",
+        "title": "How do you identify your sexual orientation? Please select all that apply.",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "MultiValueSelect",
+        "selectableValues": [
+         {
+          "label": "Bisexual",
+          "value": "bisexual"
+         },
+         {
+          "label": "Lesbian",
+          "value": "lesbian"
+         },
+         {
+          "label": "Gay",
+          "value": "gay"
+         },
+         {
+          "label": "Queer",
+          "value": "queer"
+         },
+         {
+          "label": "Heterosexual / straight",
+          "value": "heterosexual"
+         },
+         {
+          "label": "Other",
+          "value": "other"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "MultiValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      },
+      {
+       "id": "69733bb8-ec24-4d68-a7ef-bddbc925fd93_1e21d43f-548e-481a-aa5f-f048c73f3de3",
+       "field": {
+        "id": "f9b8d9f6-f2ba-4069-ab9c-6290d52ba0fe",
+        "path": "1e21d43f-548e-481a-aa5f-f048c73f3de3",
+        "humanReadablePath": "Which ethnicity(ies) do you identify with? Please select all that apply.",
+        "title": "Which ethnicity(ies) do you identify with? Please select all that apply.",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "MultiValueSelect",
+        "selectableValues": [
+         {
+          "label": "Asian or Asian American",
+          "value": "asian"
+         },
+         {
+          "label": "Black or African American",
+          "value": "black"
+         },
+         {
+          "label": "Hispanic or Latine",
+          "value": "hispanic"
+         },
+         {
+          "label": "Indigenous or Native American",
+          "value": "indigenous"
+         },
+         {
+          "label": "Native Hawaiian or Other Pacific Islander",
+          "value": "pacific_islander"
+         },
+         {
+          "label": "White",
+          "value": "white"
+         },
+         {
+          "label": "Other",
+          "value": "other"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "MultiValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      },
+      {
+       "id": "69733bb8-ec24-4d68-a7ef-bddbc925fd93_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7",
+       "field": {
+        "id": "ce68cd37-7575-43ab-ac19-e4550d908f60",
+        "path": "a76e67f9-eeb8-4d06-a9a5-b1596a9726e7",
+        "humanReadablePath": "Which of the following communities do you belong to? Please select all that apply.",
+        "title": "Which of the following communities do you belong to? Please select all that apply.",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "MultiValueSelect",
+        "selectableValues": [
+         {
+          "label": "Person with disability",
+          "value": "disability"
+         },
+         {
+          "label": "Neurodiverse",
+          "value": "neurodiverse"
+         },
+         {
+          "label": "Veteran",
+          "value": "veteran"
+         },
+         {
+          "label": "Parent",
+          "value": "parent"
+         },
+         {
+          "label": "Refugee or immigrant",
+          "value": "refugee_or_immigrant"
+         },
+         {
+          "label": "None of the above",
+          "value": "none"
+         },
+         {
+          "label": "I prefer not to answer",
+          "value": "prefer_not_to_answer"
+         }
+        ],
+        "__autoSerializationID": "MultiValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d864557b-5d35-4a30-90af-b1847c21b6d2",
+   "sections": [
+    {
+     "title": null,
+     "fieldEntries": [
+      {
+       "id": "d864557b-5d35-4a30-90af-b1847c21b6d2__systemfield_data_consent_ack",
+       "field": {
+        "id": "6faadb57-65fe-4632-9169-da058200a8bf",
+        "path": "_systemfield_data_consent_ack",
+        "humanReadablePath": "Future Contact Consent",
+        "title": "",
+        "isNullable": false,
+        "isPrivate": false,
+        "isDeactivated": false,
+        "isMany": false,
+        "metadata": {},
+        "type": "MultiValueSelect",
+        "selectableValues": [
+         {
+          "label": "I agree",
+          "value": "data_consent_ack"
+         }
+        ],
+        "__autoSerializationID": "MultiValueSelectField"
+       },
+       "isRequired": false,
+       "descriptionHtml": "<p>Do you agree to allow n8n to contact you about job opportunities for up to 2 years?</p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://n8n.io/legal/recruiting-privacy-policy/\">Recruiting Privacy Policy</a></p>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

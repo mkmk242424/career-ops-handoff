@@ -1,0 +1,52 @@
+{
+ "hits": [
+  {
+   "objectID": "49987144",
+   "author": "d_manifest",
+   "comment_text": "Manifest | <a href=\"https:&#x2F;&#x2F;www.manifestcyber.com&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;www.manifestcyber.com&#x2F;</a> | REMOTE (US) | Full Time<p>Manifest is on a mission to secure the global software and AI supply chain. Our platform automates discovery and risk analysis across the software and AI systems organizations build and buy—SBOMs, AIBOMs, vulnerabilities, and third-party risk. Founded by alumni of DoD, CISA, and Palantir, we&#x27;re backed by First Round Capital, Ensemble VC, Homebrew, and BoxGroup, and we work with the US Air Force, DHS, Global 2000 companies, and critical infrastructure organizations.<p>Roles currently available:<p>Senior Backend Application Engineer | $150K–$210K + equity — Build user-facing product features and the services behind them on our next-generation platform. TypeScript&#x2F;Node, Go, Python, MongoDB. Looking for engineers who&#x27;ve shipped features end-to-end at B2B SaaS companies and care about both the product and the architecture: <a href=\"https:&#x2F;&#x2F;job-boards.greenhouse.io&#x2F;manifest&#x2F;jobs&#x2F;4398657009\" rel=\"nofollow\">https:&#x2F;&#x2F;job-boards.greenhouse.io&#x2F;manifest&#x2F;jobs&#x2F;4398657009</a><p>Senior Infrastructure Engineer | $150K–$210K + equity — Own how Manifest gets deployed everywhere our customers are: cloud, on-prem, and air-gapped. Kubernetes, Terraform&#x2F;Helm, CI&#x2F;CD with security built in. Bonus for FedRAMP&#x2F;government or air-gapped packaging experience (Zarf, etc.)",
+   "parent_id": 49922569,
+   "story_id": 49922569,
+   "created_at": "2026-10-07T02:09:37Z"
+  },
+  {
+   "objectID": "49986633",
+   "author": "christyfthk",
+   "comment_text": "Flow Traders | Research Engineer | Hong Kong | Full Time | Visa | Relocation \nFlow Traders is a leading proprietary trading firm with an entrepreneurial and innovative Tech culture at the heart of its business. We are looking for Research Engineers in our Hong Kong office. Join us build and scale the research framework behind our systematic trading models. You’ll work closely with Quantitative Researchers, drive end‑to‑end ML pipelines, and shape global standards for data‑driven model development. Research Engineers have joint responsibility for conducting research and delivering models.\nYou’ll thrive if you have: - 8+ years in ML &#x2F; Data Science &#x2F; Research Engineering (Postdoc&#x2F;Faculty can count towards this); - Strong Python and libraries such as Ray, numpy, PyTorch, and pandas; - Solid math&#x2F;stats background; - Experience with modern dev practices &amp; cloud technologies.\nIf you&#x27;re interested, apply here: <a href=\"https:&#x2F;&#x2F;www.flowtraders.com&#x2F;careers&#x2F;job-description&#x2F;7431246\" rel=\"nofollow\">https:&#x2F;&#x2F;www.flowtraders.com&#x2F;careers&#x2F;job-description&#x2F;7431246</a><p>Flow Traders | C++ Senior Software Engineer | Hong Kong | Full Time | Visa | Relocation\nWe are looking for a Senior C++ Software Engineer, you&#x27;ll help design and optimize next-generation market data and execution platforms powering systematic trading across hundreds of venues. The role covers high performance market data ingestion and order execut",
+   "parent_id": 49922569,
+   "story_id": 49922569,
+   "created_at": "2026-10-07T01:12:38Z"
+  },
+  {
+   "objectID": "49986260",
+   "author": "Freeformcareers",
+   "comment_text": "Freeform (<a href=\"http:&#x2F;&#x2F;freeform.co\" rel=\"nofollow\">http:&#x2F;&#x2F;freeform.co</a>) | Software Engineers | Full-time | Onsite | Hawthorne, CA (Los Angeles County)<p>Freeform builds AI-native manufacturing systems that unify software, hardware, and physics to produce industrial-scale parts at the speed of human ideation. By treating manufacturing as a single integrated system, we unlock a new era of innovation where complex hardware is designed, built, and scaled without limits. This isn’t just an improvement; it’s a leap forward in how complex metal parts are made, with the ability to revolutionize industries like aerospace, defense, automotive, energy, and beyond. We are backed by top VCs including NVIDIA’s NVentures, Founders Fund, Threshold Ventures, and Apandion.<p>It’s a small, tight-knit team and you’d have the opportunity to own significant and impactful greenfield projects throughout the entire development lifecycle and much more. Our software team comes from the likes of Google, SpaceX, and Apple, and believes in taking a first principles approach to solving hard problems.<p>A glimpse into our software landscape - <a href=\"https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=nFWQArUkd5I\" rel=\"nofollow\">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=nFWQArUkd5I</a><p>Our feature in TechCrunch announcing our $67M Series B Raise! <a href=\"https:&#x2F;&#x2F;techcrunch.com&#x2F;2026&#x2F;02&#x2F;19&#x2F;freeform-raises-67m-series-b-to-scale-up-laser-ai-manufacturi",
+   "parent_id": 49922569,
+   "story_id": 49922569,
+   "created_at": "2026-10-07T00:32:46Z"
+  },
+  {
+   "objectID": "49982803",
+   "author": "prasadvara",
+   "comment_text": "depproof | Part-time B2B Sales Lead | REMOTE (US) | Part-time | Equity + commission | <a href=\"https:&#x2F;&#x2F;depproof.com\" rel=\"nofollow\">https:&#x2F;&#x2F;depproof.com</a><p>Most of the code a team ships is third-party, and scanners flag hundreds of vulnerabilities in it. depproof tells you which few attackers are actually exploiting, so you fix those first. It runs inside your own environment, and your code never leaves.<p>We&#x27;re a small, founder-led company looking for a part-time sales lead who has sold to security or engineering teams: running first conversations, shaping the pitch, and closing our first customers.<p>You may reach out to me at:  prasadv at depproof.com",
+   "parent_id": 49922569,
+   "story_id": 49922569,
+   "created_at": "2026-10-06T19:20:52Z"
+  },
+  {
+   "objectID": "49982648",
+   "author": "ajitgoel",
+   "comment_text": "Empower Pharmacy is hiring engineers to work on event-driven, distributed systems that actually run a real-world business (regulated pharma), not ad tech or yet another CRUD SaaS.<p>We just filled one Staff Engineer role directly from my last LinkedIn post (thanks to everyone who shared&#x2F;applied). Now we’re expanding the team:<p>- 1 Staff Software Engineer\n- 4 Senior Software Engineers\n- 4 Software Engineers (new grad &#x2F; early career)<p>All roles are US-based (remote within the US).<p>We’re a small team owning the core platforms that run manufacturing, operations, and logistics. A lot of the work is greenfield or foundational: distributed systems, workflow orchestration, reliability&#x2F;observability, and making it all scale in a domain where correctness actually matters.<p>Tech stack: Java &#x2F; Spring Boot, React &#x2F; Next.js, Azure (Service Bus, Kubernetes), SQL Server. Event-driven, service-oriented architecture at enterprise scale. We use AI-assisted development heavily in the workflow (not as a bolt-on), so if you already lean on tools like Copilot&#x2F;LLMs, you’ll be at home.<p>We’re setting up a round-robin “Virtual Interview Day” early next week so we can run both interview rounds in a single day for candidates who advance. The process is straightforward: practical discussions, system design, and code; no brainteasers.<p>If you:\n- like thinking in terms of systems and failure modes,\n- are comfortable across the stack (or want to grow there),\n- and want y",
+   "parent_id": 49922569,
+   "story_id": 49922569,
+   "created_at": "2026-10-06T19:06:35Z"
+  },
+  {
+   "objectID": "49985328",
+   "author": "arvindm1991",
+   "comment_text": "Emailing!",
+   "parent_id": 49927132,
+   "story_id": 49922569,
+   "created_at": "2026-10-06T22:55:11Z"
+  }
+ ]
+}

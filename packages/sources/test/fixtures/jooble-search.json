@@ -1,0 +1,30 @@
+{
+  "_synthetic": true,
+  "totalCount": 2,
+  "jobs": [
+    {
+      "id": 7700112233445566,
+      "title": "Senior <b>AI</b> Software Engineer",
+      "company": "Umbrella",
+      "location": "Remote, United States",
+      "snippet": "Work on &nbsp;<b>LLM</b> systems... fully remote",
+      "salary": "$130k - $160k",
+      "source": "careers.umbrella.example",
+      "type": "Full-time",
+      "link": "https://jooble.org/away/-1234567890",
+      "updated": "2026-10-06T00:00:00.0000000"
+    },
+    {
+      "id": 7700112233445999,
+      "title": "Full-Stack Developer (AI)",
+      "company": "Soylent",
+      "location": "Toronto, ON",
+      "snippet": "Hybrid role in Toronto.",
+      "salary": "",
+      "source": "linkedin.com",
+      "type": "",
+      "link": "https://ca.jooble.org/desc/-999",
+      "updated": "2026-10-05T00:00:00.0000000"
+    }
+  ]
+}

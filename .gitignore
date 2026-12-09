@@ -1,0 +1,80 @@
+# Personal data (user fills these)
+data/applications.md
+data/pipeline.md
+data/scan-history.tsv
+data/application-state/*
+!data/application-state/.gitkeep
+reports/*.md
+!reports/.gitkeep
+output/*
+!output/.gitkeep
+batch/logs/*
+!batch/logs/.gitkeep
+batch/batch-state.tsv
+batch/batch-input.tsv
+batch/tracker-additions/*.tsv
+!batch/tracker-additions/.gitkeep
+jds/*
+!jds/.gitkeep
+
+# User config and customization (never auto-updated)
+config/profile.yml
+config/application-answers.yml
+portals.yml
+modes/_profile.md
+.update-dismissed
+.update-lock
+
+# Generated
+.resolved-prompt-*
+node_modules/
+
+# OS
+.DS_Store
+*.mov
+*.mp4
+
+# Claude Code local
+.claude/settings.local.json
+.claude/memory/
+career-dashboard
+package-lock.json
+
+# Autonomous agent (user layer / runtime)
+.env
+data/artifacts/
+data/browser-profile/
+data/logs/
+data/backups/
+config/agent.yml
+
+# Personal files that must never be committed (security review F4)
+cv.md
+config/cv-template.html
+*.docx
+Mathew_Kasbarian_*.pdf
+.playwright-mcp/
+tmp/
+prompt.md
+HANDOFF.md
+E2E_FLOW_AND_HANDOFF_REPORT.md
+docs/archive/
+resume/
+data/debug/
+data/facts.yml
+.observer.lock
+data/application-state/
+data/.applications.generated.*
+data/applications.md.*.bak
+data/*.bak
+batch/tracker-additions/merged/
+dashboard/career-dashboard.exe
+
+# Workday tenant credentials (AES-256-GCM encrypted with CREDENTIALS_KEY; never commit)
+data/credentials/
+
+# Archived search-era data and the link inbox (user layer)
+data/archive/
+data/*.bak-*
+links.csv
+links-status.csv

@@ -1,0 +1,1 @@
+CREATE INDEX "llm_calls_input_hash_idx" ON "llm_calls" USING btree ("input_hash");
